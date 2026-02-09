@@ -39,7 +39,7 @@ body {
   padding: 0 6vw;
 }
 .title-cn {
-  font-size: 2.125rem;
+  font-size: 2.625rem;
   letter-spacing: 0.375rem;
   font-weight: 600;
   text-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
@@ -69,25 +69,21 @@ body {
 }
 .footer {
   position: absolute;
-  left: 4vw;
-  right: 4vw;
+  right: 3vw;
   bottom: 3vh;
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.6875rem;
+  justify-content: flex-end;
+  color: #ffffff;
+  font-size: 0.75rem;
   letter-spacing: 0.0625rem;
 }
-.version {
-  opacity: 0.9;
-}
 .settings {
-  padding: 0.3125rem 0.875rem;
-  border: 0.03125rem solid rgba(255, 255, 255, 0.55);
-  border-radius: 31.21875rem;
-  background: rgba(0, 0, 0, 0.25);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
 }
 .modal-mask {
   position: absolute;
@@ -110,37 +106,26 @@ body {
   justify-content: space-between;
   box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.25);
 }
-.modal-title {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: #3290f2;
-  letter-spacing: 0.125rem;
-  text-align: center;
-}
 .modal-step {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #3290f2;
-  margin-top: 0.5rem;
+  gap: 0.625rem;
+  margin-top: 0.3125rem;
 }
 .step-item {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.5625rem;
-  border: 0.03125rem solid rgba(50, 144, 242, 0.35);
-  border-radius: 31.21875rem;
-  opacity: 0.6;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  background: #cccccc;
+  color: #ffffff;
 }
 .step-item.active {
-  opacity: 1;
-  background: rgba(50, 144, 242, 0.08);
-  border-color: #3290f2;
-}
-.step-divider {
-  width: 1.5rem;
-  height: 0.03125rem;
-  background: rgba(50, 144, 242, 0.4);
-  margin: 0 0.5rem;
+  background: #3290f2;
 }
 .form {
   flex: 1;
@@ -149,24 +134,54 @@ body {
   justify-content: center;
   gap: 0.5625rem;
 }
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 .form-label {
   color: #3290f2;
   font-size: 0.8125rem;
-  letter-spacing: 0.0625rem;
+  min-width: 3.75rem;
 }
 .form-input {
   border: 0.03125rem solid #3290f2;
-  border-radius: 0.375rem;
-  padding: 0.625rem;
+  border-radius: 0.25rem;
+  padding: 0.4375rem 0.5rem;
   font-size: 0.8125rem;
   color: #2b2b2b;
+  flex: 1;
 }
-.picker {
+.select {
+  flex: 1;
   border: 0.03125rem solid #3290f2;
-  border-radius: 0.375rem;
-  padding: 0.625rem;
+  border-radius: 0.25rem;
+  padding: 0.4375rem 0.5rem;
   font-size: 0.8125rem;
   color: #3290f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.select-arrow {
+  font-size: 0.625rem;
+  color: #3290f2;
+}
+.select-menu {
+  margin-top: 0.375rem;
+  border: 0.03125rem solid rgba(50, 144, 242, 0.3);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.select-item {
+  padding: 0.4375rem 0.5rem;
+  font-size: 0.75rem;
+  color: #2b2b2b;
+  background: #ffffff;
+  border-bottom: 0.03125rem solid rgba(50, 144, 242, 0.1);
+}
+.select-item:last-child {
+  border-bottom: none;
 }
 .modal-actions {
   display: flex;
@@ -189,7 +204,7 @@ body {
 }
 @media screen and (max-width: 960px) {
 .title-cn {
-    font-size: 1.75rem;
+    font-size: 2rem;
 }
 .slogan-cn {
     font-size: 0.875rem;

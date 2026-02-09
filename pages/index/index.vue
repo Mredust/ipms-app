@@ -12,31 +12,36 @@
 			</view>
 
 			<view class="footer">
-				<text class="version">客户端软件 V4.0</text>
 				<text class="settings" @click="openSettings">设置</text>
 			</view>
 
 			<view v-if="showSettings" class="modal-mask" @click="closeSettings">
 				<view class="modal-card" @click.stop>
-					<view class="modal-title">初始设置</view>
 					<view class="modal-step">
-						<view class="step-item" :class="{ active: step === 1 }">1. IP地址</view>
-						<view class="step-divider"></view>
-						<view class="step-item" :class="{ active: step === 2 }">2. 会议室</view>
+						<view class="step-item" :class="{ active: step === 1 }">1</view>
+						<view class="step-item" :class="{ active: step === 2 }">2</view>
 					</view>
 
 					<view v-if="step === 1" class="form">
-						<view class="form-label">IP地址</view>
-						<input class="form-input" v-model="ip" placeholder="请输入IP地址" />
+						<view class="form-row">
+							<view class="form-label">IP地址</view>
+							<input class="form-input" v-model="ip" placeholder="请输入IP地址" />
+						</view>
 					</view>
 
 					<view v-else class="form">
-						<view class="form-label">会议室</view>
-						<picker mode="selector" :range="meetingOptions" :value="meetingIndex" @change="onMeetingChange">
-							<view class="picker">
+						<view class="form-row">
+							<view class="form-label">会议室</view>
+							<view class="select" @click="toggleRoom">
 								<text>{{ meetingOptions[meetingIndex] }}</text>
+								<text class="select-arrow">v</text>
 							</view>
-						</picker>
+						</view>
+						<view v-if="roomOpen" class="select-menu">
+							<view class="select-item" v-for="(item, idx) in meetingOptions" :key="item" @click="chooseRoom(idx)">
+								{{ item }}
+							</view>
+						</view>
 					</view>
 
 					<view class="modal-actions">
@@ -50,42 +55,50 @@
 	</view>
 </template>
 
-<script>
-	export default {
-		data() {
-			return {
-				showSettings: false,
-				step: 1,
-				ip: "",
-				meetingOptions: ["无", "党委会议"],
-				meetingIndex: 0
-			}
-		},
-		methods: {
-			openSettings() {
-				this.showSettings = true
-				this.step = 1
-			},
-			closeSettings() {
-				this.showSettings = false
-			},
-			nextStep() {
-				this.step = 2
-			},
-			prevStep() {
-				this.step = 1
-			},
-			onMeetingChange(e) {
-				this.meetingIndex = Number(e.detail.value)
-			},
-			saveSettings() {
-				this.showSettings = false
-				if (this.meetingIndex === 0) {
-					uni.navigateTo({ url: "/pages/login-admin/index" })
-				} else {
-					uni.navigateTo({ url: "/pages/login-meeting/index" })
-				}
-			}
+<script setup>
+	import { ref } from "vue"
+
+	const showSettings = ref(false)
+	const step = ref(1)
+	const ip = ref("127.0.0.1")
+	const meetingOptions = ["无", "党委会议"]
+	const meetingIndex = ref(0)
+	const roomOpen = ref(false)
+
+	const openSettings = () => {
+		showSettings.value = true
+		step.value = 1
+		roomOpen.value = false
+	}
+
+	const closeSettings = () => {
+		showSettings.value = false
+		roomOpen.value = false
+	}
+
+	const nextStep = () => {
+		step.value = 2
+	}
+
+	const prevStep = () => {
+		step.value = 1
+	}
+
+	const toggleRoom = () => {
+		roomOpen.value = !roomOpen.value
+	}
+
+	const chooseRoom = (idx) => {
+		meetingIndex.value = idx
+		roomOpen.value = false
+	}
+
+	const saveSettings = () => {
+		showSettings.value = false
+		if (meetingIndex.value === 0) {
+			uni.navigateTo({ url: "/pages/login-admin/index" })
+		} else {
+			uni.navigateTo({ url: "/pages/login-meeting/index" })
 		}
 	}
 </script>
@@ -136,7 +149,7 @@
 	}
 
 	.title-cn {
-		font-size: 68rpx;
+		font-size: 84rpx;
 		letter-spacing: 12rpx;
 		font-weight: 600;
 		text-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.35);
@@ -170,27 +183,22 @@
 
 	.footer {
 		position: absolute;
-		left: 4vw;
-		right: 4vw;
+		right: 3vw;
 		bottom: 3vh;
 		z-index: 2;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		color: rgba(255, 255, 255, 0.92);
-		font-size: 22rpx;
+		justify-content: flex-end;
+		color: #ffffff;
+		font-size: 24rpx;
 		letter-spacing: 2rpx;
 	}
 
-	.version {
-		opacity: 0.9;
-	}
-
 	.settings {
-		padding: 10rpx 28rpx;
-		border: 1rpx solid rgba(255, 255, 255, 0.55);
-		border-radius: 999rpx;
-		background: rgba(0, 0, 0, 0.25);
+		padding: 0;
+		border: none;
+		background: transparent;
+		color: #ffffff;
 	}
 
 	.modal-mask {
@@ -216,41 +224,28 @@
 		box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.25);
 	}
 
-	.modal-title {
-		font-size: 34rpx;
-		font-weight: 600;
-		color: #3290f2;
-		letter-spacing: 4rpx;
-		text-align: center;
-	}
-
 	.modal-step {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: #3290f2;
-		margin-top: 16rpx;
+		gap: 20rpx;
+		margin-top: 10rpx;
 	}
 
 	.step-item {
-		font-size: 24rpx;
-		padding: 8rpx 18rpx;
-		border: 1rpx solid rgba(50, 144, 242, 0.35);
-		border-radius: 999rpx;
-		opacity: 0.6;
+		width: 44rpx;
+		height: 44rpx;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 22rpx;
+		background: #cccccc;
+		color: #ffffff;
 	}
 
 	.step-item.active {
-		opacity: 1;
-		background: rgba(50, 144, 242, 0.08);
-		border-color: #3290f2;
-	}
-
-	.step-divider {
-		width: 48rpx;
-		height: 1rpx;
-		background: rgba(50, 144, 242, 0.4);
-		margin: 0 16rpx;
+		background: #3290f2;
 	}
 
 	.form {
@@ -261,26 +256,61 @@
 		gap: 18rpx;
 	}
 
+	.form-row {
+		display: flex;
+		align-items: center;
+		gap: 16rpx;
+	}
+
 	.form-label {
 		color: #3290f2;
 		font-size: 26rpx;
-		letter-spacing: 2rpx;
+		min-width: 120rpx;
 	}
 
 	.form-input {
 		border: 1rpx solid #3290f2;
-		border-radius: 12rpx;
-		padding: 20rpx;
+		border-radius: 8rpx;
+		padding: 14rpx 16rpx;
 		font-size: 26rpx;
 		color: #2b2b2b;
+		flex: 1;
 	}
 
-	.picker {
+	.select {
+		flex: 1;
 		border: 1rpx solid #3290f2;
-		border-radius: 12rpx;
-		padding: 20rpx;
+		border-radius: 8rpx;
+		padding: 14rpx 16rpx;
 		font-size: 26rpx;
 		color: #3290f2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.select-arrow {
+		font-size: 20rpx;
+		color: #3290f2;
+	}
+
+	.select-menu {
+		margin-top: 12rpx;
+		border: 1rpx solid rgba(50, 144, 242, 0.3);
+		border-radius: 8rpx;
+		overflow: hidden;
+	}
+
+	.select-item {
+		padding: 14rpx 16rpx;
+		font-size: 24rpx;
+		color: #2b2b2b;
+		background: #ffffff;
+		border-bottom: 1rpx solid rgba(50, 144, 242, 0.1);
+	}
+
+	.select-item:last-child {
+		border-bottom: none;
 	}
 
 	.modal-actions {
@@ -307,7 +337,7 @@
 
 	@media screen and (max-width: 960px) {
 		.title-cn {
-			font-size: 56rpx;
+			font-size: 64rpx;
 		}
 		.slogan-cn {
 			font-size: 28rpx;
