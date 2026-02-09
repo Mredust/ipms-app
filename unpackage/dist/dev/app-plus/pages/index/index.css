@@ -85,9 +85,107 @@ body {
 }
 .settings {
   padding: 0.3125rem 0.875rem;
-  border: 0.03125rem solid rgba(255, 255, 255, 0.5);
+  border: 0.03125rem solid rgba(255, 255, 255, 0.55);
   border-radius: 31.21875rem;
   background: rgba(0, 0, 0, 0.25);
+}
+.modal-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9;
+}
+.modal-card {
+  width: 50vw;
+  height: 50vh;
+  background: rgba(255, 255, 255, 0.96);
+  border: 0.0625rem solid #3290f2;
+  border-radius: 0.625rem;
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.25);
+}
+.modal-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #3290f2;
+  letter-spacing: 0.125rem;
+  text-align: center;
+}
+.modal-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3290f2;
+  margin-top: 0.5rem;
+}
+.step-item {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5625rem;
+  border: 0.03125rem solid rgba(50, 144, 242, 0.35);
+  border-radius: 31.21875rem;
+  opacity: 0.6;
+}
+.step-item.active {
+  opacity: 1;
+  background: rgba(50, 144, 242, 0.08);
+  border-color: #3290f2;
+}
+.step-divider {
+  width: 1.5rem;
+  height: 0.03125rem;
+  background: rgba(50, 144, 242, 0.4);
+  margin: 0 0.5rem;
+}
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5625rem;
+}
+.form-label {
+  color: #3290f2;
+  font-size: 0.8125rem;
+  letter-spacing: 0.0625rem;
+}
+.form-input {
+  border: 0.03125rem solid #3290f2;
+  border-radius: 0.375rem;
+  padding: 0.625rem;
+  font-size: 0.8125rem;
+  color: #2b2b2b;
+}
+.picker {
+  border: 0.03125rem solid #3290f2;
+  border-radius: 0.375rem;
+  padding: 0.625rem;
+  font-size: 0.8125rem;
+  color: #3290f2;
+}
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+.btn {
+  background: #3290f2;
+  color: #fff;
+  border: 0.03125rem solid #3290f2;
+  border-radius: 31.21875rem;
+  padding: 0.5rem 1.4375rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.0625rem;
+}
+.btn.ghost {
+  background: transparent;
+  color: #3290f2;
 }
 @media screen and (max-width: 960px) {
 .title-cn {
