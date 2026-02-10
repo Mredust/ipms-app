@@ -38,24 +38,24 @@ if (uni.restoreGlobal) {
     }
     return target;
   };
-  const _sfc_main$2W = {
+  const _sfc_main$2X = {
     __name: "index",
     setup(__props, { expose: __expose }) {
       __expose();
       const showSettings = vue.ref(false);
       const step2 = vue.ref(1);
       const ip = vue.ref("127.0.0.1");
-      const meetingOptions = ["无", "党委会议"];
-      const meetingIndex = vue.ref(0);
-      const roomOpen = vue.ref(false);
+      const meetingOptions = [
+        { value: "无", label: "无" },
+        { value: "党委会议", label: "党委会议" }
+      ];
+      const meetingValue = vue.ref(meetingOptions[0].value);
       const openSettings = () => {
         showSettings.value = true;
         step2.value = 1;
-        roomOpen.value = false;
       };
       const closeSettings = () => {
         showSettings.value = false;
-        roomOpen.value = false;
       };
       const nextStep = () => {
         step2.value = 2;
@@ -63,31 +63,27 @@ if (uni.restoreGlobal) {
       const prevStep = () => {
         step2.value = 1;
       };
-      const toggleRoom = () => {
-        roomOpen.value = !roomOpen.value;
-      };
-      const chooseRoom = (idx) => {
-        meetingIndex.value = idx;
-        roomOpen.value = false;
-      };
       const saveSettings = () => {
         showSettings.value = false;
-        if (meetingIndex.value === 0) {
+        if (meetingValue.value === meetingOptions[0].value) {
           uni.navigateTo({ url: "/pages/login-admin/index" });
         } else {
           uni.navigateTo({ url: "/pages/login-meeting/index" });
         }
       };
-      const __returned__ = { showSettings, step: step2, ip, meetingOptions, meetingIndex, roomOpen, openSettings, closeSettings, nextStep, prevStep, toggleRoom, chooseRoom, saveSettings, ref: vue.ref };
+      const __returned__ = { showSettings, step: step2, ip, meetingOptions, meetingValue, openSettings, closeSettings, nextStep, prevStep, saveSettings, ref: vue.ref };
       Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
       return __returned__;
     }
   };
-  function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$L(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_el_step = vue.resolveComponent("el-step");
+    const _component_el_steps = vue.resolveComponent("el-steps");
+    const _component_el_option = vue.resolveComponent("el-option");
+    const _component_el_select = vue.resolveComponent("el-select");
     return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
       vue.createElementVNode("view", { class: "landscape" }, [
         vue.createElementVNode("view", { class: "bg" }),
-        vue.createElementVNode("view", { class: "overlay" }),
         vue.createElementVNode("view", { class: "content" }, [
           vue.createElementVNode("view", { class: "title-cn" }, "欢迎参会"),
           vue.createElementVNode("view", { class: "title-en" }, "WELCOME TO THE MEETING"),
@@ -107,29 +103,22 @@ if (uni.restoreGlobal) {
         }, [
           vue.createElementVNode("view", {
             class: "modal-card",
-            onClick: _cache[1] || (_cache[1] = vue.withModifiers(() => {
+            onClick: _cache[2] || (_cache[2] = vue.withModifiers(() => {
             }, ["stop"]))
           }, [
-            vue.createElementVNode("view", { class: "modal-step" }, [
-              vue.createElementVNode(
-                "view",
-                {
-                  class: vue.normalizeClass(["step-item", { active: $setup.step === 1 }])
-                },
-                "1",
-                2
-                /* CLASS */
-              ),
-              vue.createElementVNode(
-                "view",
-                {
-                  class: vue.normalizeClass(["step-item", { active: $setup.step === 2 }])
-                },
-                "2",
-                2
-                /* CLASS */
-              )
-            ]),
+            vue.createVNode(_component_el_steps, {
+              class: "modal-steps",
+              active: $setup.step - 1,
+              "finish-status": "success",
+              "align-center": ""
+            }, {
+              default: vue.withCtx(() => [
+                vue.createVNode(_component_el_step, { title: "IP地址" }),
+                vue.createVNode(_component_el_step, { title: "会议室" })
+              ]),
+              _: 1
+              /* STABLE */
+            }, 8, ["active"]),
             $setup.step === 1 ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "form"
@@ -156,38 +145,33 @@ if (uni.restoreGlobal) {
             }, [
               vue.createElementVNode("view", { class: "form-row" }, [
                 vue.createElementVNode("view", { class: "form-label" }, "会议室"),
-                vue.createElementVNode("view", {
-                  class: "select",
-                  onClick: $setup.toggleRoom
-                }, [
-                  vue.createElementVNode(
-                    "text",
-                    null,
-                    vue.toDisplayString($setup.meetingOptions[$setup.meetingIndex]),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode("text", { class: "select-arrow" }, "v")
-                ])
-              ]),
-              $setup.roomOpen ? (vue.openBlock(), vue.createElementBlock("view", {
-                key: 0,
-                class: "select-menu"
-              }, [
-                (vue.openBlock(), vue.createElementBlock(
-                  vue.Fragment,
-                  null,
-                  vue.renderList($setup.meetingOptions, (item, idx) => {
-                    return vue.createElementVNode("view", {
-                      class: "select-item",
-                      key: item,
-                      onClick: ($event) => $setup.chooseRoom(idx)
-                    }, vue.toDisplayString(item), 9, ["onClick"]);
-                  }),
-                  64
-                  /* STABLE_FRAGMENT */
-                ))
-              ])) : vue.createCommentVNode("v-if", true)
+                vue.createVNode(_component_el_select, {
+                  modelValue: $setup.meetingValue,
+                  "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.meetingValue = $event),
+                  class: "room-select",
+                  placeholder: "请选择会议室",
+                  teleported: false,
+                  "popper-class": "room-select-popper"
+                }, {
+                  default: vue.withCtx(() => [
+                    (vue.openBlock(), vue.createElementBlock(
+                      vue.Fragment,
+                      null,
+                      vue.renderList($setup.meetingOptions, (item) => {
+                        return vue.createVNode(_component_el_option, {
+                          key: item.value,
+                          label: item.label,
+                          value: item.value
+                        }, null, 8, ["label", "value"]);
+                      }),
+                      64
+                      /* STABLE_FRAGMENT */
+                    ))
+                  ]),
+                  _: 1
+                  /* STABLE */
+                }, 8, ["modelValue"])
+              ])
             ])),
             vue.createElementVNode("view", { class: "modal-actions" }, [
               $setup.step === 2 ? (vue.openBlock(), vue.createElementBlock("button", {
@@ -211,15 +195,1113 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesIndexIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2W, [["render", _sfc_render$K], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/index/index.vue"]]);
-  const _sfc_main$2V = {
+  const PagesIndexIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2X, [["render", _sfc_render$L], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/index/index.vue"]]);
+  /*! Element Plus Icons Vue v2.3.2 */
+  var _sfc_main6 = /* @__PURE__ */ vue.defineComponent({
+    name: "ArrowDown",
+    __name: "arrow-down",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M831.872 340.864 512 652.672 192.128 340.864a30.59 30.59 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.59 30.59 0 0 0-42.752 0z"
+        })
+      ]));
+    }
+  }), arrow_down_default = _sfc_main6;
+  var _sfc_main8 = /* @__PURE__ */ vue.defineComponent({
+    name: "ArrowLeft",
+    __name: "arrow-left",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M609.408 149.376 277.76 489.6a32 32 0 0 0 0 44.672l331.648 340.352a29.12 29.12 0 0 0 41.728 0 30.59 30.59 0 0 0 0-42.752L339.264 511.936l311.872-319.872a30.59 30.59 0 0 0 0-42.688 29.12 29.12 0 0 0-41.728 0"
+        })
+      ]));
+    }
+  }), arrow_left_default = _sfc_main8;
+  var _sfc_main10 = /* @__PURE__ */ vue.defineComponent({
+    name: "ArrowRight",
+    __name: "arrow-right",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M340.864 149.312a30.59 30.59 0 0 0 0 42.752L652.736 512 340.864 831.872a30.59 30.59 0 0 0 0 42.752 29.12 29.12 0 0 0 41.728 0L714.24 534.336a32 32 0 0 0 0-44.672L382.592 149.376a29.12 29.12 0 0 0-41.728 0z"
+        })
+      ]));
+    }
+  }), arrow_right_default = _sfc_main10;
+  var _sfc_main12 = /* @__PURE__ */ vue.defineComponent({
+    name: "ArrowUp",
+    __name: "arrow-up",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m488.832 344.32-339.84 356.672a32 32 0 0 0 0 44.16l.384.384a29.44 29.44 0 0 0 42.688 0l320-335.872 319.872 335.872a29.44 29.44 0 0 0 42.688 0l.384-.384a32 32 0 0 0 0-44.16L535.168 344.32a32 32 0 0 0-46.336 0"
+        })
+      ]));
+    }
+  }), arrow_up_default = _sfc_main12;
+  var _sfc_main14 = /* @__PURE__ */ vue.defineComponent({
+    name: "Back",
+    __name: "back",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M224 480h640a32 32 0 1 1 0 64H224a32 32 0 0 1 0-64"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m237.248 512 265.408 265.344a32 32 0 0 1-45.312 45.312l-288-288a32 32 0 0 1 0-45.312l288-288a32 32 0 1 1 45.312 45.312z"
+        })
+      ]));
+    }
+  }), back_default = _sfc_main14;
+  var _sfc_main18 = /* @__PURE__ */ vue.defineComponent({
+    name: "Bell",
+    __name: "bell",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a64 64 0 0 1 64 64v64H448v-64a64 64 0 0 1 64-64"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M256 768h512V448a256 256 0 1 0-512 0zm256-640a320 320 0 0 1 320 320v384H192V448a320 320 0 0 1 320-320"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M96 768h832q32 0 32 32t-32 32H96q-32 0-32-32t32-32m352 128h128a64 64 0 0 1-128 0"
+        })
+      ]));
+    }
+  }), bell_default = _sfc_main18;
+  var _sfc_main24 = /* @__PURE__ */ vue.defineComponent({
+    name: "Box",
+    __name: "box",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M317.056 128 128 344.064V896h768V344.064L706.944 128zm-14.528-64h418.944a32 32 0 0 1 24.064 10.88l206.528 236.096A32 32 0 0 1 960 332.032V928a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V332.032a32 32 0 0 1 7.936-21.12L278.4 75.008A32 32 0 0 1 302.528 64"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M64 320h896v64H64z"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M448 327.872V640h128V327.872L526.08 128h-28.16zM448 64h128l64 256v352a32 32 0 0 1-32 32H416a32 32 0 0 1-32-32V320z"
+        })
+      ]));
+    }
+  }), box_default = _sfc_main24;
+  var _sfc_main29 = /* @__PURE__ */ vue.defineComponent({
+    name: "Calendar",
+    __name: "calendar",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M128 384v512h768V192H768v32a32 32 0 1 1-64 0v-32H320v32a32 32 0 0 1-64 0v-32H128v128h768v64zm192-256h384V96a32 32 0 1 1 64 0v32h160a32 32 0 0 1 32 32v768a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h160V96a32 32 0 0 1 64 0zm-32 384h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m192-192h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m192-192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64"
+        })
+      ]));
+    }
+  }), calendar_default = _sfc_main29;
+  var _sfc_main34 = /* @__PURE__ */ vue.defineComponent({
+    name: "CaretRight",
+    __name: "caret-right",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M384 192v640l384-320.064z"
+        })
+      ]));
+    }
+  }), caret_right_default = _sfc_main34;
+  var _sfc_main35 = /* @__PURE__ */ vue.defineComponent({
+    name: "CaretTop",
+    __name: "caret-top",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 320 192 704h639.936z"
+        })
+      ]));
+    }
+  }), caret_top_default = _sfc_main35;
+  var _sfc_main43 = /* @__PURE__ */ vue.defineComponent({
+    name: "Check",
+    __name: "check",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M406.656 706.944 195.84 496.256a32 32 0 1 0-45.248 45.248l256 256 512-512a32 32 0 0 0-45.248-45.248L406.592 706.944z"
+        })
+      ]));
+    }
+  }), check_default = _sfc_main43;
+  var _sfc_main48 = /* @__PURE__ */ vue.defineComponent({
+    name: "CircleCheckFilled",
+    __name: "circle-check-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.27 38.27 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336z"
+        })
+      ]));
+    }
+  }), circle_check_filled_default = _sfc_main48;
+  var _sfc_main49 = /* @__PURE__ */ vue.defineComponent({
+    name: "CircleCheck",
+    __name: "circle-check",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 896a384 384 0 1 0 0-768 384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896 448 448 0 0 1 0 896"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M745.344 361.344a32 32 0 0 1 45.312 45.312l-288 288a32 32 0 0 1-45.312 0l-160-160a32 32 0 1 1 45.312-45.312L480 626.752z"
+        })
+      ]));
+    }
+  }), circle_check_default = _sfc_main49;
+  var _sfc_main50 = /* @__PURE__ */ vue.defineComponent({
+    name: "CircleCloseFilled",
+    __name: "circle-close-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m0 393.664L407.936 353.6a38.4 38.4 0 1 0-54.336 54.336L457.664 512 353.6 616.064a38.4 38.4 0 1 0 54.336 54.336L512 566.336 616.064 670.4a38.4 38.4 0 1 0 54.336-54.336L566.336 512 670.4 407.936a38.4 38.4 0 1 0-54.336-54.336z"
+        })
+      ]));
+    }
+  }), circle_close_filled_default = _sfc_main50;
+  var _sfc_main51 = /* @__PURE__ */ vue.defineComponent({
+    name: "CircleClose",
+    __name: "circle-close",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m466.752 512-90.496-90.496a32 32 0 0 1 45.248-45.248L512 466.752l90.496-90.496a32 32 0 1 1 45.248 45.248L557.248 512l90.496 90.496a32 32 0 1 1-45.248 45.248L512 557.248l-90.496 90.496a32 32 0 0 1-45.248-45.248z"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 896a384 384 0 1 0 0-768 384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896 448 448 0 0 1 0 896"
+        })
+      ]));
+    }
+  }), circle_close_default = _sfc_main51;
+  var _sfc_main54 = /* @__PURE__ */ vue.defineComponent({
+    name: "Clock",
+    __name: "clock",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 896a384 384 0 1 0 0-768 384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896 448 448 0 0 1 0 896"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M480 256a32 32 0 0 1 32 32v256a32 32 0 0 1-64 0V288a32 32 0 0 1 32-32"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M480 512h256q32 0 32 32t-32 32H480q-32 0-32-32t32-32"
+        })
+      ]));
+    }
+  }), clock_default = _sfc_main54;
+  var _sfc_main56 = /* @__PURE__ */ vue.defineComponent({
+    name: "Close",
+    __name: "close",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"
+        })
+      ]));
+    }
+  }), close_default = _sfc_main56;
+  var _sfc_main66 = /* @__PURE__ */ vue.defineComponent({
+    name: "Connection",
+    __name: "connection",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M640 384v64H448a128 128 0 0 0-128 128v128a128 128 0 0 0 128 128h320a128 128 0 0 0 128-128V576a128 128 0 0 0-64-110.848V394.88c74.56 26.368 128 97.472 128 181.056v128a192 192 0 0 1-192 192H448a192 192 0 0 1-192-192V576a192 192 0 0 1 192-192z"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M384 640v-64h192a128 128 0 0 0 128-128V320a128 128 0 0 0-128-128H256a128 128 0 0 0-128 128v128a128 128 0 0 0 64 110.848v70.272A192.06 192.06 0 0 1 64 448V320a192 192 0 0 1 192-192h320a192 192 0 0 1 192 192v128a192 192 0 0 1-192 192z"
+        })
+      ]));
+    }
+  }), connection_default = _sfc_main66;
+  var _sfc_main72 = /* @__PURE__ */ vue.defineComponent({
+    name: "DArrowLeft",
+    __name: "d-arrow-left",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M529.408 149.376a29.12 29.12 0 0 1 41.728 0 30.59 30.59 0 0 1 0 42.688L259.264 511.936l311.872 319.936a30.59 30.59 0 0 1-.512 43.264 29.12 29.12 0 0 1-41.216-.512L197.76 534.272a32 32 0 0 1 0-44.672zm256 0a29.12 29.12 0 0 1 41.728 0 30.59 30.59 0 0 1 0 42.688L515.264 511.936l311.872 319.936a30.59 30.59 0 0 1-.512 43.264 29.12 29.12 0 0 1-41.216-.512L453.76 534.272a32 32 0 0 1 0-44.672z"
+        })
+      ]));
+    }
+  }), d_arrow_left_default = _sfc_main72;
+  var _sfc_main73 = /* @__PURE__ */ vue.defineComponent({
+    name: "DArrowRight",
+    __name: "d-arrow-right",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M452.864 149.312a29.12 29.12 0 0 1 41.728.064L826.24 489.664a32 32 0 0 1 0 44.672L494.592 874.624a29.12 29.12 0 0 1-41.728 0 30.59 30.59 0 0 1 0-42.752L764.736 512 452.864 192a30.59 30.59 0 0 1 0-42.688m-256 0a29.12 29.12 0 0 1 41.728.064L570.24 489.664a32 32 0 0 1 0 44.672L238.592 874.624a29.12 29.12 0 0 1-41.728 0 30.59 30.59 0 0 1 0-42.752L508.736 512 196.864 192a30.59 30.59 0 0 1 0-42.688"
+        })
+      ]));
+    }
+  }), d_arrow_right_default = _sfc_main73;
+  var _sfc_main80 = /* @__PURE__ */ vue.defineComponent({
+    name: "Delete",
+    __name: "delete",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"
+        })
+      ]));
+    }
+  }), delete_default = _sfc_main80;
+  var _sfc_main90 = /* @__PURE__ */ vue.defineComponent({
+    name: "Document",
+    __name: "document",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M832 384H576V128H192v768h640zm-26.496-64L640 154.496V320zM160 64h480l256 256v608a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h160v64H320zm0 384h384v64H320z"
+        })
+      ]));
+    }
+  }), document_default = _sfc_main90;
+  var _sfc_main113 = /* @__PURE__ */ vue.defineComponent({
+    name: "Folder",
+    __name: "folder",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M128 192v640h768V320H485.76L357.504 192zm-32-64h287.872l128.384 128H928a32 32 0 0 1 32 32v576a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32"
+        })
+      ]));
+    }
+  }), folder_default = _sfc_main113;
+  var _sfc_main118 = /* @__PURE__ */ vue.defineComponent({
+    name: "FullScreen",
+    __name: "full-screen",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m160 96.064 192 .192a32 32 0 0 1 0 64l-192-.192V352a32 32 0 0 1-64 0V96h64zm0 831.872V928H96V672a32 32 0 1 1 64 0v191.936l192-.192a32 32 0 1 1 0 64zM864 96.064V96h64v256a32 32 0 1 1-64 0V160.064l-192 .192a32 32 0 1 1 0-64zm0 831.872-192-.192a32 32 0 0 1 0-64l192 .192V672a32 32 0 1 1 64 0v256h-64z"
+        })
+      ]));
+    }
+  }), full_screen_default = _sfc_main118;
+  var _sfc_main133 = /* @__PURE__ */ vue.defineComponent({
+    name: "Hide",
+    __name: "hide",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M876.8 156.8c0-9.6-3.2-16-9.6-22.4s-12.8-9.6-22.4-9.6-16 3.2-22.4 9.6L736 220.8c-64-32-137.6-51.2-224-60.8-160 16-288 73.6-377.6 176S0 496 0 512s48 73.6 134.4 176c22.4 25.6 44.8 48 73.6 67.2l-86.4 89.6c-6.4 6.4-9.6 12.8-9.6 22.4s3.2 16 9.6 22.4 12.8 9.6 22.4 9.6 16-3.2 22.4-9.6l704-710.4c3.2-6.4 6.4-12.8 6.4-22.4m-646.4 528Q115.2 579.2 76.8 512q43.2-72 153.6-172.8C304 272 400 230.4 512 224c64 3.2 124.8 19.2 176 44.8l-54.4 54.4C598.4 300.8 560 288 512 288c-64 0-115.2 22.4-160 64s-64 96-64 160c0 48 12.8 89.6 35.2 124.8L256 707.2c-9.6-6.4-19.2-16-25.6-22.4m140.8-96Q352 555.2 352 512c0-44.8 16-83.2 48-112s67.2-48 112-48c28.8 0 54.4 6.4 73.6 19.2zM889.599 336c-12.8-16-28.8-28.8-41.6-41.6l-48 48c73.6 67.2 124.8 124.8 150.4 169.6q-43.2 72-153.6 172.8c-73.6 67.2-172.8 108.8-284.8 115.2-51.2-3.2-99.2-12.8-140.8-28.8l-48 48c57.6 22.4 118.4 38.4 188.8 44.8 160-16 288-73.6 377.6-176S1024 528 1024 512s-48.001-73.6-134.401-176"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M511.998 672c-12.8 0-25.6-3.2-38.4-6.4l-51.2 51.2c28.8 12.8 57.6 19.2 89.6 19.2 64 0 115.2-22.4 160-64 41.6-41.6 64-96 64-160 0-32-6.4-64-19.2-89.6l-51.2 51.2c3.2 12.8 6.4 25.6 6.4 38.4 0 44.8-16 83.2-48 112s-67.2 48-112 48"
+        })
+      ]));
+    }
+  }), hide_default = _sfc_main133;
+  var _sfc_main143 = /* @__PURE__ */ vue.defineComponent({
+    name: "InfoFilled",
+    __name: "info-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a448 448 0 1 1 0 896.064A448 448 0 0 1 512 64m67.2 275.072c33.28 0 60.288-23.104 60.288-57.344s-27.072-57.344-60.288-57.344c-33.28 0-60.16 23.104-60.16 57.344s26.88 57.344 60.16 57.344M590.912 699.2c0-6.848 2.368-24.64 1.024-34.752l-52.608 60.544c-10.88 11.456-24.512 19.392-30.912 17.28a12.99 12.99 0 0 1-8.256-14.72l87.68-276.992c7.168-35.136-12.544-67.2-54.336-71.296-44.096 0-108.992 44.736-148.48 101.504 0 6.784-1.28 23.68.064 33.792l52.544-60.608c10.88-11.328 23.552-19.328 29.952-17.152a12.8 12.8 0 0 1 7.808 16.128L388.48 728.576c-10.048 32.256 8.96 63.872 55.04 71.04 67.84 0 107.904-43.648 147.456-100.416z"
+        })
+      ]));
+    }
+  }), info_filled_default = _sfc_main143;
+  var _sfc_main150 = /* @__PURE__ */ vue.defineComponent({
+    name: "Loading",
+    __name: "loading",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a32 32 0 0 1 32 32v192a32 32 0 0 1-64 0V96a32 32 0 0 1 32-32m0 640a32 32 0 0 1 32 32v192a32 32 0 1 1-64 0V736a32 32 0 0 1 32-32m448-192a32 32 0 0 1-32 32H736a32 32 0 1 1 0-64h192a32 32 0 0 1 32 32m-640 0a32 32 0 0 1-32 32H96a32 32 0 0 1 0-64h192a32 32 0 0 1 32 32M195.2 195.2a32 32 0 0 1 45.248 0L376.32 331.008a32 32 0 0 1-45.248 45.248L195.2 240.448a32 32 0 0 1 0-45.248m452.544 452.544a32 32 0 0 1 45.248 0L828.8 783.552a32 32 0 0 1-45.248 45.248L647.744 692.992a32 32 0 0 1 0-45.248M828.8 195.264a32 32 0 0 1 0 45.184L692.992 376.32a32 32 0 0 1-45.248-45.248l135.808-135.808a32 32 0 0 1 45.248 0m-452.544 452.48a32 32 0 0 1 0 45.248L240.448 828.8a32 32 0 0 1-45.248-45.248l135.808-135.808a32 32 0 0 1 45.248 0"
+        })
+      ]));
+    }
+  }), loading_default = _sfc_main150;
+  var _sfc_main154 = /* @__PURE__ */ vue.defineComponent({
+    name: "Lock",
+    __name: "lock",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M224 448a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h576a32 32 0 0 0 32-32V480a32 32 0 0 0-32-32zm0-64h576a96 96 0 0 1 96 96v384a96 96 0 0 1-96 96H224a96 96 0 0 1-96-96V480a96 96 0 0 1 96-96"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 544a32 32 0 0 1 32 32v192a32 32 0 1 1-64 0V576a32 32 0 0 1 32-32m192-160v-64a192 192 0 1 0-384 0v64zM512 64a256 256 0 0 1 256 256v128H256V320A256 256 0 0 1 512 64"
+        })
+      ]));
+    }
+  }), lock_default = _sfc_main154;
+  var _sfc_main163 = /* @__PURE__ */ vue.defineComponent({
+    name: "Menu",
+    __name: "menu",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M160 448a32 32 0 0 1-32-32V160.064a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V416a32 32 0 0 1-32 32zm448 0a32 32 0 0 1-32-32V160.064a32 32 0 0 1 32-32h255.936a32 32 0 0 1 32 32V416a32 32 0 0 1-32 32zM160 896a32 32 0 0 1-32-32V608a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32zm448 0a32 32 0 0 1-32-32V608a32 32 0 0 1 32-32h255.936a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32z"
+        })
+      ]));
+    }
+  }), menu_default = _sfc_main163;
+  var _sfc_main165 = /* @__PURE__ */ vue.defineComponent({
+    name: "Message",
+    __name: "message",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M128 224v512a64 64 0 0 0 64 64h640a64 64 0 0 0 64-64V224zm0-64h768a64 64 0 0 1 64 64v512a128 128 0 0 1-128 128H192A128 128 0 0 1 64 736V224a64 64 0 0 1 64-64"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M904 224 656.512 506.88a192 192 0 0 1-289.024 0L120 224zm-698.944 0 210.56 240.704a128 128 0 0 0 192.704 0L818.944 224z"
+        })
+      ]));
+    }
+  }), message_default = _sfc_main165;
+  var _sfc_main167 = /* @__PURE__ */ vue.defineComponent({
+    name: "Microphone",
+    __name: "microphone",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 128a128 128 0 0 0-128 128v256a128 128 0 1 0 256 0V256a128 128 0 0 0-128-128m0-64a192 192 0 0 1 192 192v256a192 192 0 1 1-384 0V256A192 192 0 0 1 512 64m-32 832v-64a288 288 0 0 1-288-288v-32a32 32 0 0 1 64 0v32a224 224 0 0 0 224 224h64a224 224 0 0 0 224-224v-32a32 32 0 1 1 64 0v32a288 288 0 0 1-288 288v64h64a32 32 0 1 1 0 64H416a32 32 0 1 1 0-64z"
+        })
+      ]));
+    }
+  }), microphone_default = _sfc_main167;
+  var _sfc_main169 = /* @__PURE__ */ vue.defineComponent({
+    name: "Minus",
+    __name: "minus",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M128 544h768a32 32 0 1 0 0-64H128a32 32 0 0 0 0 64"
+        })
+      ]));
+    }
+  }), minus_default = _sfc_main169;
+  var _sfc_main171 = /* @__PURE__ */ vue.defineComponent({
+    name: "Monitor",
+    __name: "monitor",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M544 768v128h192a32 32 0 1 1 0 64H288a32 32 0 1 1 0-64h192V768H192A128 128 0 0 1 64 640V256a128 128 0 0 1 128-128h640a128 128 0 0 1 128 128v384a128 128 0 0 1-128 128zM192 192a64 64 0 0 0-64 64v384a64 64 0 0 0 64 64h640a64 64 0 0 0 64-64V256a64 64 0 0 0-64-64z"
+        })
+      ]));
+    }
+  }), monitor_default = _sfc_main171;
+  var _sfc_main174 = /* @__PURE__ */ vue.defineComponent({
+    name: "MoreFilled",
+    __name: "more-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M176 416a112 112 0 1 1 0 224 112 112 0 0 1 0-224m336 0a112 112 0 1 1 0 224 112 112 0 0 1 0-224m336 0a112 112 0 1 1 0 224 112 112 0 0 1 0-224"
+        })
+      ]));
+    }
+  }), more_filled_default = _sfc_main174;
+  var _sfc_main175 = /* @__PURE__ */ vue.defineComponent({
+    name: "More",
+    __name: "more",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M176 416a112 112 0 1 0 0 224 112 112 0 0 0 0-224m0 64a48 48 0 1 1 0 96 48 48 0 0 1 0-96m336-64a112 112 0 1 1 0 224 112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96 48 48 0 0 0 0-96m336-64a112 112 0 1 1 0 224 112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96 48 48 0 0 0 0-96"
+        })
+      ]));
+    }
+  }), more_default = _sfc_main175;
+  var _sfc_main187 = /* @__PURE__ */ vue.defineComponent({
+    name: "Operation",
+    __name: "operation",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M389.44 768a96.064 96.064 0 0 1 181.12 0H896v64H570.56a96.064 96.064 0 0 1-181.12 0H128v-64zm192-288a96.064 96.064 0 0 1 181.12 0H896v64H762.56a96.064 96.064 0 0 1-181.12 0H128v-64zm-320-288a96.064 96.064 0 0 1 181.12 0H896v64H442.56a96.064 96.064 0 0 1-181.12 0H128v-64z"
+        })
+      ]));
+    }
+  }), operation_default = _sfc_main187;
+  var _sfc_main195 = /* @__PURE__ */ vue.defineComponent({
+    name: "PictureFilled",
+    __name: "picture-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M96 896a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h832a32 32 0 0 1 32 32v704a32 32 0 0 1-32 32zm315.52-228.48-68.928-68.928a32 32 0 0 0-45.248 0L128 768.064h778.688l-242.112-290.56a32 32 0 0 0-49.216 0L458.752 665.408a32 32 0 0 1-47.232 2.112M256 384a96 96 0 1 0 192.064-.064A96 96 0 0 0 256 384"
+        })
+      ]));
+    }
+  }), picture_filled_default = _sfc_main195;
+  var _sfc_main198 = /* @__PURE__ */ vue.defineComponent({
+    name: "PieChart",
+    __name: "pie-chart",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M448 68.48v64.832A384.128 384.128 0 0 0 512 896a384.13 384.13 0 0 0 378.688-320h64.768A448.128 448.128 0 0 1 64 512 448.13 448.13 0 0 1 448 68.48"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M576 97.28V448h350.72A384.064 384.064 0 0 0 576 97.28M512 64V33.152A448 448 0 0 1 990.848 512H512z"
+        })
+      ]));
+    }
+  }), pie_chart_default = _sfc_main198;
+  var _sfc_main201 = /* @__PURE__ */ vue.defineComponent({
+    name: "Plus",
+    __name: "plus",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64z"
+        })
+      ]));
+    }
+  }), plus_default = _sfc_main201;
+  var _sfc_main206 = /* @__PURE__ */ vue.defineComponent({
+    name: "Present",
+    __name: "present",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M480 896V640H192v-64h288V320H192v576zm64 0h288V320H544v256h288v64H544zM128 256h768v672a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32z"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M96 256h832q32 0 32 32t-32 32H96q-32 0-32-32t32-32"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M416 256a64 64 0 1 0 0-128 64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256 128 128 0 0 1 0 256"
+        }),
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M608 256a64 64 0 1 0 0-128 64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256 128 128 0 0 1 0 256"
+        })
+      ]));
+    }
+  }), present_default = _sfc_main206;
+  var _sfc_main211 = /* @__PURE__ */ vue.defineComponent({
+    name: "QuestionFilled",
+    __name: "question-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m23.744 191.488c-52.096 0-92.928 14.784-123.2 44.352-30.976 29.568-45.76 70.4-45.76 122.496h80.256c0-29.568 5.632-52.8 17.6-68.992 13.376-19.712 35.2-28.864 66.176-28.864 23.936 0 42.944 6.336 56.32 19.712 12.672 13.376 19.712 31.68 19.712 54.912 0 17.6-6.336 34.496-19.008 49.984l-8.448 9.856c-45.76 40.832-73.216 70.4-82.368 89.408-9.856 19.008-14.08 42.24-14.08 68.992v9.856h80.96v-9.856c0-16.896 3.52-31.68 10.56-45.76 6.336-12.672 15.488-24.64 28.16-35.2 33.792-29.568 54.208-48.576 60.544-55.616 16.896-22.528 26.048-51.392 26.048-86.592q0-64.416-42.24-101.376c-28.16-25.344-65.472-37.312-111.232-37.312m-12.672 406.208a54.27 54.27 0 0 0-38.72 14.784 49.4 49.4 0 0 0-15.488 38.016c0 15.488 4.928 28.16 15.488 38.016A54.85 54.85 0 0 0 523.072 768c15.488 0 28.16-4.928 38.72-14.784a51.52 51.52 0 0 0 16.192-38.72 51.97 51.97 0 0 0-15.488-38.016 55.94 55.94 0 0 0-39.424-14.784"
+        })
+      ]));
+    }
+  }), question_filled_default = _sfc_main211;
+  var _sfc_main215 = /* @__PURE__ */ vue.defineComponent({
+    name: "RefreshLeft",
+    __name: "refresh-left",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M289.088 296.704h92.992a32 32 0 0 1 0 64H232.96a32 32 0 0 1-32-32V179.712a32 32 0 0 1 64 0v50.56a384 384 0 0 1 643.84 282.88 384 384 0 0 1-383.936 384 384 384 0 0 1-384-384h64a320 320 0 1 0 640 0 320 320 0 0 0-555.712-216.448z"
+        })
+      ]));
+    }
+  }), refresh_left_default = _sfc_main215;
+  var _sfc_main216 = /* @__PURE__ */ vue.defineComponent({
+    name: "RefreshRight",
+    __name: "refresh-right",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M784.512 230.272v-50.56a32 32 0 1 1 64 0v149.056a32 32 0 0 1-32 32H667.52a32 32 0 1 1 0-64h92.992A320 320 0 1 0 524.8 833.152a320 320 0 0 0 320-320h64a384 384 0 0 1-384 384 384 384 0 0 1-384-384 384 384 0 0 1 643.712-282.88"
+        })
+      ]));
+    }
+  }), refresh_right_default = _sfc_main216;
+  var _sfc_main222 = /* @__PURE__ */ vue.defineComponent({
+    name: "ScaleToOriginal",
+    __name: "scale-to-original",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M813.176 180.706a60.235 60.235 0 0 1 60.236 60.235v481.883a60.235 60.235 0 0 1-60.236 60.235H210.824a60.235 60.235 0 0 1-60.236-60.235V240.94a60.235 60.235 0 0 1 60.236-60.235h602.352zm0-60.235H210.824A120.47 120.47 0 0 0 90.353 240.94v481.883a120.47 120.47 0 0 0 120.47 120.47h602.353a120.47 120.47 0 0 0 120.471-120.47V240.94a120.47 120.47 0 0 0-120.47-120.47zm-120.47 180.705a30.12 30.12 0 0 0-30.118 30.118v301.177a30.118 30.118 0 0 0 60.236 0V331.294a30.12 30.12 0 0 0-30.118-30.118m-361.412 0a30.12 30.12 0 0 0-30.118 30.118v301.177a30.118 30.118 0 1 0 60.236 0V331.294a30.12 30.12 0 0 0-30.118-30.118M512 361.412a30.12 30.12 0 0 0-30.118 30.117v30.118a30.118 30.118 0 0 0 60.236 0V391.53A30.12 30.12 0 0 0 512 361.412M512 512a30.12 30.12 0 0 0-30.118 30.118v30.117a30.118 30.118 0 0 0 60.236 0v-30.117A30.12 30.12 0 0 0 512 512"
+        })
+      ]));
+    }
+  }), scale_to_original_default = _sfc_main222;
+  var _sfc_main225 = /* @__PURE__ */ vue.defineComponent({
+    name: "Search",
+    __name: "search",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704"
+        })
+      ]));
+    }
+  }), search_default = _sfc_main225;
+  var _sfc_main229 = /* @__PURE__ */ vue.defineComponent({
+    name: "Service",
+    __name: "service",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M864 409.6a192 192 0 0 1-37.888 349.44A256.064 256.064 0 0 1 576 960h-96a32 32 0 1 1 0-64h96a192.06 192.06 0 0 0 181.12-128H736a32 32 0 0 1-32-32V416a32 32 0 0 1 32-32h32c10.368 0 20.544.832 30.528 2.432a288 288 0 0 0-573.056 0A193 193 0 0 1 256 384h32a32 32 0 0 1 32 32v320a32 32 0 0 1-32 32h-32a192 192 0 0 1-96-358.4 352 352 0 0 1 704 0M256 448a128 128 0 1 0 0 256zm640 128a128 128 0 0 0-128-128v256a128 128 0 0 0 128-128"
+        })
+      ]));
+    }
+  }), service_default = _sfc_main229;
+  var _sfc_main232 = /* @__PURE__ */ vue.defineComponent({
+    name: "Share",
+    __name: "share",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m679.872 348.8-301.76 188.608a127.8 127.8 0 0 1 5.12 52.16l279.936 104.96a128 128 0 1 1-22.464 59.904l-279.872-104.96a128 128 0 1 1-16.64-166.272l301.696-188.608a128 128 0 1 1 33.92 54.272z"
+        })
+      ]));
+    }
+  }), share_default = _sfc_main232;
+  var _sfc_main242 = /* @__PURE__ */ vue.defineComponent({
+    name: "SortDown",
+    __name: "sort-down",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M576 96v709.568L333.312 562.816A32 32 0 1 0 288 608l297.408 297.344A32 32 0 0 0 640 882.688V96a32 32 0 0 0-64 0"
+        })
+      ]));
+    }
+  }), sort_down_default = _sfc_main242;
+  var _sfc_main243 = /* @__PURE__ */ vue.defineComponent({
+    name: "SortUp",
+    __name: "sort-up",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M384 141.248V928a32 32 0 1 0 64 0V218.56l242.688 242.688A32 32 0 1 0 736 416L438.592 118.656A32 32 0 0 0 384 141.248"
+        })
+      ]));
+    }
+  }), sort_up_default = _sfc_main243;
+  var _sfc_main246 = /* @__PURE__ */ vue.defineComponent({
+    name: "StarFilled",
+    __name: "star-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M313.6 924.48a70.4 70.4 0 0 1-74.152-5.365 70.4 70.4 0 0 1-27.992-68.875l37.888-220.928L88.96 472.96a70.4 70.4 0 0 1 3.788-104.225A70.4 70.4 0 0 1 128 352.896l221.76-32.256 99.2-200.96a70.4 70.4 0 0 1 100.246-28.595 70.4 70.4 0 0 1 25.962 28.595l99.2 200.96 221.824 32.256a70.4 70.4 0 0 1 39.04 120.064L774.72 629.376l37.888 220.928a70.4 70.4 0 0 1-102.144 74.24L512 820.096l-198.4 104.32z"
+        })
+      ]));
+    }
+  }), star_filled_default = _sfc_main246;
+  var _sfc_main247 = /* @__PURE__ */ vue.defineComponent({
+    name: "Star",
+    __name: "star",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m512 747.84 228.16 119.936a6.4 6.4 0 0 0 9.28-6.72l-43.52-254.08 184.512-179.904a6.4 6.4 0 0 0-3.52-10.88l-255.104-37.12L517.76 147.904a6.4 6.4 0 0 0-11.52 0L392.192 379.072l-255.104 37.12a6.4 6.4 0 0 0-3.52 10.88L318.08 606.976l-43.584 254.08a6.4 6.4 0 0 0 9.28 6.72zM313.6 924.48a70.4 70.4 0 0 1-102.144-74.24l37.888-220.928L88.96 472.96A70.4 70.4 0 0 1 128 352.896l221.76-32.256 99.2-200.96a70.4 70.4 0 0 1 126.208 0l99.2 200.96 221.824 32.256a70.4 70.4 0 0 1 39.04 120.064L774.72 629.376l37.888 220.928a70.4 70.4 0 0 1-102.144 74.24L512 820.096l-198.4 104.32z"
+        })
+      ]));
+    }
+  }), star_default = _sfc_main247;
+  var _sfc_main249 = /* @__PURE__ */ vue.defineComponent({
+    name: "SuccessFilled",
+    __name: "success-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.27 38.27 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336z"
+        })
+      ]));
+    }
+  }), success_filled_default = _sfc_main249;
+  var _sfc_main261 = /* @__PURE__ */ vue.defineComponent({
+    name: "Tickets",
+    __name: "tickets",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M192 128v768h640V128zm-32-64h704a32 32 0 0 1 32 32v832a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h192v64H320zm0 384h384v64H320z"
+        })
+      ]));
+    }
+  }), tickets_default = _sfc_main261;
+  var _sfc_main274 = /* @__PURE__ */ vue.defineComponent({
+    name: "UploadFilled",
+    __name: "upload-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M544 864V672h128L512 480 352 672h128v192H320v-1.6c-5.376.32-10.496 1.6-16 1.6A240 240 0 0 1 64 624c0-123.136 93.12-223.488 212.608-237.248A239.81 239.81 0 0 1 512 192a239.87 239.87 0 0 1 235.456 194.752c119.488 13.76 212.48 114.112 212.48 237.248a240 240 0 0 1-240 240c-5.376 0-10.56-1.28-16-1.6v1.6z"
+        })
+      ]));
+    }
+  }), upload_filled_default = _sfc_main274;
+  var _sfc_main276 = /* @__PURE__ */ vue.defineComponent({
+    name: "UserFilled",
+    __name: "user-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M288 320a224 224 0 1 0 448 0 224 224 0 1 0-448 0m544 608H160a32 32 0 0 1-32-32v-96a160 160 0 0 1 160-160h448a160 160 0 0 1 160 160v96a32 32 0 0 1-32 32z"
+        })
+      ]));
+    }
+  }), user_filled_default = _sfc_main276;
+  var _sfc_main277 = /* @__PURE__ */ vue.defineComponent({
+    name: "User",
+    __name: "user",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 512a192 192 0 1 0 0-384 192 192 0 0 0 0 384m0 64a256 256 0 1 1 0-512 256 256 0 0 1 0 512m320 320v-96a96 96 0 0 0-96-96H288a96 96 0 0 0-96 96v96a32 32 0 1 1-64 0v-96a160 160 0 0 1 160-160h448a160 160 0 0 1 160 160v96a32 32 0 1 1-64 0"
+        })
+      ]));
+    }
+  }), user_default = _sfc_main277;
+  var _sfc_main280 = /* @__PURE__ */ vue.defineComponent({
+    name: "VideoCamera",
+    __name: "video-camera",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M704 768V256H128v512zm64-416 192-96v512l-192-96v128a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V224a32 32 0 0 1 32-32h640a32 32 0 0 1 32 32zm0 71.552v176.896l128 64V359.552zM192 320h192v64H192z"
+        })
+      ]));
+    }
+  }), video_camera_default = _sfc_main280;
+  var _sfc_main283 = /* @__PURE__ */ vue.defineComponent({
+    name: "View",
+    __name: "view",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 160c320 0 512 352 512 352S832 864 512 864 0 512 0 512s192-352 512-352m0 64c-225.28 0-384.128 208.064-436.8 288 52.608 79.872 211.456 288 436.8 288 225.28 0 384.128-208.064 436.8-288-52.608-79.872-211.456-288-436.8-288m0 64a224 224 0 1 1 0 448 224 224 0 0 1 0-448m0 64a160.19 160.19 0 0 0-160 160c0 88.192 71.744 160 160 160s160-71.808 160-160-71.744-160-160-160"
+        })
+      ]));
+    }
+  }), view_default = _sfc_main283;
+  var _sfc_main287 = /* @__PURE__ */ vue.defineComponent({
+    name: "WarningFilled",
+    __name: "warning-filled",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m0 192a58.43 58.43 0 0 0-58.24 63.744l23.36 256.384a35.072 35.072 0 0 0 69.76 0l23.296-256.384A58.43 58.43 0 0 0 512 256m0 512a51.2 51.2 0 1 0 0-102.4 51.2 51.2 0 0 0 0 102.4"
+        })
+      ]));
+    }
+  }), warning_filled_default = _sfc_main287;
+  var _sfc_main292 = /* @__PURE__ */ vue.defineComponent({
+    name: "ZoomIn",
+    __name: "zoom-in",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704m-32-384v-96a32 32 0 0 1 64 0v96h96a32 32 0 0 1 0 64h-96v96a32 32 0 0 1-64 0v-96h-96a32 32 0 0 1 0-64z"
+        })
+      ]));
+    }
+  }), zoom_in_default = _sfc_main292;
+  var _sfc_main293 = /* @__PURE__ */ vue.defineComponent({
+    name: "ZoomOut",
+    __name: "zoom-out",
+    setup(__props) {
+      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 1024 1024"
+      }, [
+        vue.createElementVNode("path", {
+          fill: "currentColor",
+          d: "m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704M352 448h256a32 32 0 0 1 0 64H352a32 32 0 0 1 0-64"
+        })
+      ]));
+    }
+  }), zoom_out_default = _sfc_main293;
+  const _sfc_main$2W = {
     __name: "index",
     setup(__props, { expose: __expose }) {
       __expose();
       const goHome = () => {
         uni.navigateTo({ url: "/pages/home/index" });
       };
-      const __returned__ = { goHome };
+      const __returned__ = { goHome, get User() {
+        return user_default;
+      }, get Lock() {
+        return lock_default;
+      } };
+      Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
+      return __returned__;
+    }
+  };
+  function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_el_icon = vue.resolveComponent("el-icon");
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
+      vue.createElementVNode("view", { class: "bg" }),
+      vue.createElementVNode("view", { class: "overlay" }),
+      vue.createElementVNode("view", { class: "login-panel" }, [
+        vue.createElementVNode("view", { class: "brand-title" }, "智能会议系统"),
+        vue.createElementVNode("view", { class: "card" }, [
+          vue.createElementVNode("view", { class: "card-title" }, "用户登录"),
+          vue.createElementVNode("view", { class: "field" }, [
+            vue.createVNode(_component_el_icon, {
+              size: "20",
+              class: "field-icon"
+            }, {
+              default: vue.withCtx(() => [
+                vue.createVNode($setup["User"])
+              ]),
+              _: 1
+              /* STABLE */
+            }),
+            vue.createElementVNode("input", {
+              class: "input",
+              placeholder: "参会人员1",
+              "placeholder-style": "color: rgba(120,120,120,0.8);"
+            })
+          ]),
+          vue.createElementVNode("view", { class: "field" }, [
+            vue.createVNode(_component_el_icon, {
+              size: "20",
+              class: "field-icon"
+            }, {
+              default: vue.withCtx(() => [
+                vue.createVNode($setup["Lock"])
+              ]),
+              _: 1
+              /* STABLE */
+            }),
+            vue.createElementVNode("input", {
+              class: "input",
+              placeholder: "请输入密码",
+              "placeholder-style": "color: rgba(120,120,120,0.8);",
+              password: ""
+            })
+          ]),
+          vue.createElementVNode("label", { class: "remember" }, [
+            vue.createElementVNode("checkbox", {
+              value: "remember",
+              checked: "",
+              color: "#4a90e2"
+            }),
+            vue.createElementVNode("text", null, "记住密码")
+          ]),
+          vue.createElementVNode("button", {
+            class: "btn",
+            onClick: $setup.goHome
+          }, "登 录")
+        ])
+      ])
+    ]);
+  }
+  const PagesLoginAdminIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2W, [["render", _sfc_render$K], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/login-admin/index.vue"]]);
+  const ON_SHOW = "onShow";
+  const ON_HIDE = "onHide";
+  const ON_LAUNCH = "onLaunch";
+  function formatAppLog(type, filename, ...args) {
+    if (uni.__log__) {
+      uni.__log__(type, filename, ...args);
+    } else {
+      console[type].apply(console, [...args, filename]);
+    }
+  }
+  const createLifeCycleHook = (lifecycle, flag = 0) => (hook, target = vue.getCurrentInstance()) => {
+    !vue.isInSSRComponentSetup && vue.injectHook(lifecycle, hook, target);
+  };
+  const onShow = /* @__PURE__ */ createLifeCycleHook(
+    ON_SHOW,
+    1 | 2
+    /* HookFlags.PAGE */
+  );
+  const onHide = /* @__PURE__ */ createLifeCycleHook(
+    ON_HIDE,
+    1 | 2
+    /* HookFlags.PAGE */
+  );
+  const onLaunch = /* @__PURE__ */ createLifeCycleHook(
+    ON_LAUNCH,
+    1
+    /* HookFlags.APP */
+  );
+  const _sfc_main$2V = {
+    __name: "index",
+    setup(__props, { expose: __expose }) {
+      __expose();
+      const selectedUser = vue.ref("");
+      onShow(() => {
+        selectedUser.value = uni.getStorageSync("meeting_user") || "";
+      });
+      const goHome = () => {
+        uni.navigateTo({ url: "/pages/home/index" });
+      };
+      const goSelect = () => {
+        uni.navigateTo({ url: "/pages/meeting-users/index" });
+      };
+      const __returned__ = { selectedUser, goHome, goSelect, ref: vue.ref, get onShow() {
+        return onShow;
+      } };
       Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
       return __returned__;
     }
@@ -227,78 +1309,143 @@ if (uni.restoreGlobal) {
   function _sfc_render$J(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
       vue.createElementVNode("view", { class: "bg" }),
-      vue.createElementVNode("view", { class: "overlay" }),
-      vue.createElementVNode("view", { class: "card" }, [
-        vue.createElementVNode("view", { class: "brand-title" }, "智能无纸化会议系统"),
-        vue.createElementVNode("view", { class: "card-title" }, "后台管理登录"),
-        vue.createElementVNode("input", {
-          class: "input",
-          placeholder: "请输入账号",
-          "placeholder-style": "color: rgba(255,255,255,0.7);"
-        }),
-        vue.createElementVNode("input", {
-          class: "input",
-          placeholder: "请输入密码",
-          "placeholder-style": "color: rgba(255,255,255,0.7);",
-          password: ""
-        }),
-        vue.createElementVNode("button", {
-          class: "btn",
-          onClick: $setup.goHome
-        }, "登 录")
+      vue.createElementVNode("view", { class: "content" }, [
+        vue.createElementVNode("view", { class: "title" }, "全省人民法庭工作会议"),
+        vue.createElementVNode("view", { class: "info-row" }, [
+          vue.createElementVNode("view", { class: "time" }, "开始时间：11月14日 09:30"),
+          vue.createElementVNode("view", { class: "right-panel" }, [
+            vue.createElementVNode("view", {
+              class: "select-title",
+              onClick: $setup.goSelect
+            }, "请选择人员"),
+            vue.createElementVNode("view", { class: "select-line" }),
+            vue.createElementVNode("button", {
+              class: "enter-btn",
+              onClick: $setup.goHome
+            }, "进入会议")
+          ])
+        ])
       ])
     ]);
   }
-  const PagesLoginAdminIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2V, [["render", _sfc_render$J], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/login-admin/index.vue"]]);
+  const PagesLoginMeetingIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2V, [["render", _sfc_render$J], ["__scopeId", "data-v-9802b3d1"], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/login-meeting/index.vue"]]);
   const _sfc_main$2U = {
     __name: "index",
     setup(__props, { expose: __expose }) {
       __expose();
-      const goHome = () => {
-        uni.navigateTo({ url: "/pages/home/index" });
+      const keyword = vue.ref("");
+      const people = vue.ref([
+        "参会人员1",
+        "参会人员11",
+        "参会人员12",
+        "参会人员13",
+        "参会人员14",
+        "参会人员15",
+        "参会人员16",
+        "参会人员17",
+        "参会人员18",
+        "参会人员19",
+        "参会人员2",
+        "参会人员20",
+        "参会人员3",
+        "参会人员4",
+        "参会人员5",
+        "参会人员6",
+        "参会人员7",
+        "参会人员8",
+        "参会人员9",
+        "参会人员10"
+      ]);
+      const filtered = vue.computed(() => {
+        const key = keyword.value.trim();
+        if (!key)
+          return people.value;
+        return people.value.filter((item) => item.includes(key));
+      });
+      const selectPerson = (name) => {
+        uni.setStorageSync("meeting_user", name);
+        uni.navigateBack();
       };
-      const __returned__ = { goHome };
+      const goBack = () => {
+        const pages = getCurrentPages();
+        if (pages.length > 1) {
+          uni.navigateBack();
+          return;
+        }
+        uni.navigateTo({ url: "/pages/login-meeting/index" });
+      };
+      const __returned__ = { keyword, people, filtered, selectPerson, goBack, ref: vue.ref, computed: vue.computed, get Search() {
+        return search_default;
+      } };
       Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
       return __returned__;
     }
   };
   function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_el_icon = vue.resolveComponent("el-icon");
     return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
-      vue.createElementVNode("view", { class: "bg" }),
-      vue.createElementVNode("view", { class: "overlay" }),
-      vue.createElementVNode("view", { class: "card" }, [
-        vue.createElementVNode("view", { class: "brand-title" }, "智能无纸化会议系统"),
-        vue.createElementVNode("view", { class: "card-title" }, "会议人员登录"),
-        vue.createElementVNode("input", {
-          class: "input",
-          placeholder: "请输入姓名/工号",
-          "placeholder-style": "color: rgba(255,255,255,0.7);"
+      vue.createElementVNode("view", { class: "nav" }, [
+        vue.createElementVNode("view", {
+          class: "nav-left",
+          onClick: $setup.goBack
+        }, [
+          vue.createElementVNode("text", { class: "back-arrow" }, "‹"),
+          vue.createElementVNode("text", null, "返回")
+        ]),
+        vue.createElementVNode("view", { class: "nav-title" }, "搜索人员"),
+        vue.createElementVNode("view", { class: "nav-right" })
+      ]),
+      vue.createElementVNode("view", { class: "search-bar" }, [
+        vue.createVNode(_component_el_icon, { class: "search-icon" }, {
+          default: vue.withCtx(() => [
+            vue.createVNode($setup["Search"])
+          ]),
+          _: 1
+          /* STABLE */
         }),
-        vue.createElementVNode("input", {
-          class: "input",
-          placeholder: "请输入密码",
-          "placeholder-style": "color: rgba(255,255,255,0.7);",
-          password: ""
-        }),
-        vue.createElementVNode("button", {
-          class: "btn",
-          onClick: $setup.goHome
-        }, "登 录")
+        vue.withDirectives(vue.createElementVNode(
+          "input",
+          {
+            class: "search-input",
+            "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.keyword = $event),
+            placeholder: "搜索"
+          },
+          null,
+          512
+          /* NEED_PATCH */
+        ), [
+          [vue.vModelText, $setup.keyword]
+        ])
+      ]),
+      vue.createElementVNode("view", { class: "list" }, [
+        (vue.openBlock(true), vue.createElementBlock(
+          vue.Fragment,
+          null,
+          vue.renderList($setup.filtered, (person) => {
+            return vue.openBlock(), vue.createElementBlock("view", {
+              class: "chip",
+              key: person,
+              onClick: ($event) => $setup.selectPerson(person)
+            }, vue.toDisplayString(person), 9, ["onClick"]);
+          }),
+          128
+          /* KEYED_FRAGMENT */
+        ))
       ])
     ]);
   }
-  const PagesLoginMeetingIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2U, [["render", _sfc_render$I], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/login-meeting/index.vue"]]);
+  const PagesMeetingUsersIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2U, [["render", _sfc_render$I], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/meeting-users/index.vue"]]);
   const _sfc_main$2T = {
     __name: "index",
     setup(__props, { expose: __expose }) {
       __expose();
-      const floatOpen = vue.ref(false);
-      const floatActions = [
-        { key: "message", label: "消息" },
-        { key: "service", label: "服务" },
-        { key: "share", label: "同屏" },
-        { key: "project", label: "投影" },
-        { key: "vote", label: "投票" }
+      const menuOpen = vue.ref(false);
+      const menuActions = [
+        { key: "message", label: "消息", icon: message_default },
+        { key: "service", label: "服务", icon: service_default },
+        { key: "share", label: "同屏", icon: share_default },
+        { key: "project", label: "投影", icon: present_default },
+        { key: "vote", label: "投票", icon: pie_chart_default }
       ];
       const go = (path) => {
         uni.navigateTo({ url: path });
@@ -306,10 +1453,10 @@ if (uni.restoreGlobal) {
       const exitMeeting = () => {
         uni.navigateTo({ url: "/pages/index/index" });
       };
-      const toggleFloat = () => {
-        floatOpen.value = !floatOpen.value;
+      const toggleMenu = () => {
+        menuOpen.value = !menuOpen.value;
       };
-      const onFloatAction = (item) => {
+      const onMenuAction = (item) => {
         if (item.key === "message") {
           uni.navigateTo({ url: "/pages/communication/index" });
           return;
@@ -324,120 +1471,269 @@ if (uni.restoreGlobal) {
         }
         uni.showToast({ title: "功能建设中", icon: "none" });
       };
-      const __returned__ = { floatOpen, floatActions, go, exitMeeting, toggleFloat, onFloatAction, ref: vue.ref };
+      const __returned__ = { menuOpen, menuActions, go, exitMeeting, toggleMenu, onMenuAction, get Menu() {
+        return menu_default;
+      }, get Calendar() {
+        return calendar_default;
+      }, get Folder() {
+        return folder_default;
+      }, get VideoCamera() {
+        return video_camera_default;
+      }, get PieChart() {
+        return pie_chart_default;
+      }, get UploadFilled() {
+        return upload_filled_default;
+      }, get Box() {
+        return box_default;
+      }, get UserFilled() {
+        return user_filled_default;
+      }, get Microphone() {
+        return microphone_default;
+      }, get Clock() {
+        return clock_default;
+      }, get Message() {
+        return message_default;
+      }, get Service() {
+        return service_default;
+      }, get Share() {
+        return share_default;
+      }, get Present() {
+        return present_default;
+      }, ref: vue.ref };
       Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
       return __returned__;
     }
   };
   function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_el_icon = vue.resolveComponent("el-icon");
     return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
       vue.createElementVNode("view", { class: "bg" }),
-      vue.createElementVNode("view", { class: "overlay" }),
-      vue.createElementVNode("view", { class: "topbar" }, [
-        vue.createElementVNode("view", { class: "top-title" }, "省人大常委会第六次会议"),
-        vue.createElementVNode("view", {
-          class: "exit-btn",
-          onClick: $setup.exitMeeting
-        }, "退出会议")
-      ]),
       vue.createElementVNode("view", { class: "main" }, [
-        vue.createElementVNode("view", { class: "left-panel" }, [
-          vue.createElementVNode("view", { class: "assistant-card" }, [
-            vue.createElementVNode("view", { class: "assistant-title" }, "会议助理"),
-            vue.createElementVNode("view", { class: "assistant-sub" }, "欢迎参会")
-          ]),
-          vue.createElementVNode("view", { class: "assistant-info" }, [
-            vue.createElementVNode("view", { class: "info-row" }, [
-              vue.createElementVNode("text", { class: "info-label" }, "主持人："),
-              vue.createElementVNode("text", { class: "info-value" }, "主持人")
-            ]),
-            vue.createElementVNode("view", { class: "info-row" }, [
-              vue.createElementVNode("text", { class: "info-label" }, "会议时间："),
-              vue.createElementVNode("text", { class: "info-value" }, "09:52 至 17:05")
-            ])
-          ]),
-          vue.createElementVNode("view", {
-            class: "space-card",
-            onClick: _cache[0] || (_cache[0] = ($event) => $setup.go("/pages/space/index"))
-          }, "品会议空间")
+        vue.createElementVNode("view", { class: "main-title" }, [
+          vue.createElementVNode("text", { class: "title-text" }, "全省人民法庭工作会议")
         ]),
-        vue.createElementVNode("view", { class: "grid" }, [
-          vue.createElementVNode("view", {
-            class: "tile large",
-            onClick: _cache[1] || (_cache[1] = ($event) => $setup.go("/pages/agenda/index"))
-          }, [
-            vue.createElementVNode("view", { class: "tile-title" }, "会议议程")
+        vue.createElementVNode("view", { class: "main-body" }, [
+          vue.createElementVNode("view", { class: "left-panel" }, [
+            vue.createElementVNode("view", { class: "left-top" }, [
+              vue.createElementVNode("view", { class: "user-card" }, [
+                vue.createElementVNode("view", { class: "user-name" }, "参会人员1"),
+                vue.createElementVNode("view", { class: "user-sub" }, "欢迎参会")
+              ]),
+              vue.createElementVNode("view", { class: "info-group" }, [
+                vue.createElementVNode("view", { class: "info-row" }, [
+                  vue.createVNode(_component_el_icon, {
+                    class: "info-icon",
+                    size: "15"
+                  }, {
+                    default: vue.withCtx(() => [
+                      vue.createVNode($setup["Microphone"])
+                    ]),
+                    _: 1
+                    /* STABLE */
+                  }),
+                  vue.createElementVNode("text", { class: "info-label" }, "会议主持："),
+                  vue.createElementVNode("text", { class: "info-value" }, "参会人员1")
+                ]),
+                vue.createElementVNode("view", { class: "info-row" }, [
+                  vue.createVNode(_component_el_icon, {
+                    class: "info-icon",
+                    size: "15"
+                  }, {
+                    default: vue.withCtx(() => [
+                      vue.createVNode($setup["Clock"])
+                    ]),
+                    _: 1
+                    /* STABLE */
+                  }),
+                  vue.createElementVNode("text", { class: "info-label" }, "会议时间："),
+                  vue.createElementVNode("text", { class: "info-value" }, "09:30 至 15:30")
+                ])
+              ])
+            ]),
+            vue.createElementVNode("view", {
+              class: "exit-btn",
+              onClick: $setup.exitMeeting
+            }, "退出会议")
           ]),
-          vue.createElementVNode("view", {
-            class: "tile large",
-            onClick: _cache[2] || (_cache[2] = ($event) => $setup.go("/pages/materials/index"))
-          }, [
-            vue.createElementVNode("view", { class: "tile-title" }, "会议资料")
-          ]),
-          vue.createElementVNode("view", {
-            class: "tile small",
-            onClick: _cache[3] || (_cache[3] = ($event) => $setup.go("/pages/attendees/index"))
-          }, [
-            vue.createElementVNode("view", { class: "tile-title" }, "与会情况")
-          ]),
-          vue.createElementVNode("view", {
-            class: "tile small",
-            onClick: _cache[4] || (_cache[4] = ($event) => $setup.go("/pages/vote/list"))
-          }, [
-            vue.createElementVNode("view", { class: "tile-title" }, "投票表决")
-          ]),
-          vue.createElementVNode("view", {
-            class: "tile small",
-            onClick: _cache[5] || (_cache[5] = ($event) => $setup.go("/pages/materials/index"))
-          }, [
-            vue.createElementVNode("view", { class: "tile-title" }, "上传批注")
-          ]),
-          vue.createElementVNode("view", {
-            class: "tile large",
-            onClick: _cache[6] || (_cache[6] = ($event) => $setup.go("/pages/management/index"))
-          }, [
-            vue.createElementVNode("view", { class: "tile-title" }, "会议管理")
+          vue.createElementVNode("view", { class: "right-grid" }, [
+            vue.createElementVNode("view", {
+              class: "panel-item",
+              onClick: _cache[0] || (_cache[0] = ($event) => $setup.go("/pages/agenda/index"))
+            }, [
+              vue.createVNode(_component_el_icon, {
+                class: "tile-icon",
+                size: "100"
+              }, {
+                default: vue.withCtx(() => [
+                  vue.createVNode($setup["Calendar"])
+                ]),
+                _: 1
+                /* STABLE */
+              }),
+              vue.createElementVNode("view", { class: "tile-title" }, "会议议程")
+            ]),
+            vue.createElementVNode("view", {
+              class: "panel-item",
+              onClick: _cache[1] || (_cache[1] = ($event) => $setup.go("/pages/materials/index"))
+            }, [
+              vue.createVNode(_component_el_icon, {
+                class: "tile-icon",
+                size: "100"
+              }, {
+                default: vue.withCtx(() => [
+                  vue.createVNode($setup["Folder"])
+                ]),
+                _: 1
+                /* STABLE */
+              }),
+              vue.createElementVNode("view", { class: "tile-title" }, "会议资料")
+            ]),
+            vue.createElementVNode("view", { class: "panel-item sub-grid" }, [
+              vue.createElementVNode("view", {
+                class: "sub-item",
+                onClick: _cache[2] || (_cache[2] = ($event) => $setup.go("/pages/attendees/index"))
+              }, [
+                vue.createVNode(_component_el_icon, {
+                  class: "sub-icon",
+                  size: "50"
+                }, {
+                  default: vue.withCtx(() => [
+                    vue.createVNode($setup["VideoCamera"])
+                  ]),
+                  _: 1
+                  /* STABLE */
+                }),
+                vue.createElementVNode("view", { class: "sub-title" }, "与会情况")
+              ]),
+              vue.createElementVNode("view", {
+                class: "sub-item",
+                onClick: _cache[3] || (_cache[3] = ($event) => $setup.go("/pages/vote/list"))
+              }, [
+                vue.createVNode(_component_el_icon, {
+                  class: "sub-icon",
+                  size: "50"
+                }, {
+                  default: vue.withCtx(() => [
+                    vue.createVNode($setup["PieChart"])
+                  ]),
+                  _: 1
+                  /* STABLE */
+                }),
+                vue.createElementVNode("view", { class: "sub-title" }, "投票否决")
+              ]),
+              vue.createElementVNode("view", {
+                class: "sub-item",
+                onClick: _cache[4] || (_cache[4] = ($event) => $setup.go("/pages/materials/index"))
+              }, [
+                vue.createVNode(_component_el_icon, {
+                  class: "sub-icon",
+                  size: "50"
+                }, {
+                  default: vue.withCtx(() => [
+                    vue.createVNode($setup["UploadFilled"])
+                  ]),
+                  _: 1
+                  /* STABLE */
+                }),
+                vue.createElementVNode("view", { class: "sub-title" }, "上传批注")
+              ]),
+              vue.createElementVNode("view", {
+                class: "sub-item",
+                onClick: _cache[5] || (_cache[5] = ($event) => $setup.go("/pages/space/index"))
+              }, [
+                vue.createVNode(_component_el_icon, {
+                  class: "sub-icon",
+                  size: "50"
+                }, {
+                  default: vue.withCtx(() => [
+                    vue.createVNode($setup["Box"])
+                  ]),
+                  _: 1
+                  /* STABLE */
+                }),
+                vue.createElementVNode("view", { class: "sub-title" }, "会议空间")
+              ])
+            ]),
+            vue.createElementVNode("view", {
+              class: "panel-item",
+              onClick: _cache[6] || (_cache[6] = ($event) => $setup.go("/pages/management/index"))
+            }, [
+              vue.createVNode(_component_el_icon, {
+                class: "tile-icon",
+                size: "100"
+              }, {
+                default: vue.withCtx(() => [
+                  vue.createVNode($setup["UserFilled"])
+                ]),
+                _: 1
+                /* STABLE */
+              }),
+              vue.createElementVNode("view", { class: "tile-title" }, "会议管理")
+            ])
           ])
         ])
       ]),
       vue.createElementVNode(
         "view",
         {
-          class: vue.normalizeClass(["float", { open: $setup.floatOpen }])
+          class: vue.normalizeClass(["menu-float", { open: $setup.menuOpen }])
         },
         [
-          vue.createElementVNode("view", { class: "float-panel" }, [
+          vue.createElementVNode("view", { class: "menu-panel" }, [
             (vue.openBlock(), vue.createElementBlock(
               vue.Fragment,
               null,
-              vue.renderList($setup.floatActions, (item) => {
+              vue.renderList($setup.menuActions, (item) => {
                 return vue.createElementVNode("view", {
-                  class: "float-item",
+                  class: "menu-item",
                   key: item.key,
-                  onClick: ($event) => $setup.onFloatAction(item)
-                }, vue.toDisplayString(item.label), 9, ["onClick"]);
+                  onClick: ($event) => $setup.onMenuAction(item)
+                }, [
+                  vue.createVNode(
+                    _component_el_icon,
+                    { class: "menu-icon" },
+                    {
+                      default: vue.withCtx(() => [
+                        (vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(item.icon)))
+                      ]),
+                      _: 2
+                      /* DYNAMIC */
+                    },
+                    1024
+                    /* DYNAMIC_SLOTS */
+                  ),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "menu-label" },
+                    vue.toDisplayString(item.label),
+                    1
+                    /* TEXT */
+                  )
+                ], 8, ["onClick"]);
               }),
               64
               /* STABLE_FRAGMENT */
             ))
           ]),
-          vue.createElementVNode(
-            "view",
-            {
-              class: "float-handle",
-              onClick: $setup.toggleFloat
-            },
-            vue.toDisplayString($setup.floatOpen ? "x" : "menu"),
-            1
-            /* TEXT */
-          )
+          vue.createElementVNode("view", {
+            class: "menu-handle",
+            onClick: $setup.toggleMenu
+          }, [
+            vue.createVNode(_component_el_icon, { size: "25" }, {
+              default: vue.withCtx(() => [
+                vue.createVNode($setup["Menu"])
+              ]),
+              _: 1
+              /* STABLE */
+            })
+          ])
         ],
         2
         /* CLASS */
       )
     ]);
   }
-  const PagesHomeIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2T, [["render", _sfc_render$H], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/home/index.vue"]]);
+  const PagesHomeIndex = /* @__PURE__ */ _export_sfc$1(_sfc_main$2T, [["render", _sfc_render$H], ["__scopeId", "data-v-4978fed5"], ["__file", "F:/order/智能无纸化会议系统/ipms/ipms-app/pages/home/index.vue"]]);
   const _sfc_main$2S = {
     __name: "AppNavBar",
     props: {
@@ -1533,6 +2829,50 @@ if (uni.restoreGlobal) {
     __name: "index",
     setup(__props, { expose: __expose }) {
       __expose();
+      const menus = [
+        { key: "topics", label: "议题管理", icon: tickets_default },
+        { key: "screen", label: "同屏管理", icon: monitor_default },
+        { key: "notice", label: "通知管理", icon: bell_default },
+        { key: "vote", label: "投票管理", icon: pie_chart_default },
+        { key: "service", label: "服务管理", icon: service_default },
+        { key: "control", label: "集中控制", icon: operation_default },
+        { key: "signal", label: "外部信号", icon: connection_default }
+      ];
+      const activeKey = vue.ref("screen");
+      const currentLabel = vue.computed(() => {
+        const found = menus.find((item) => item.key === activeKey.value);
+        return found ? found.label : "";
+      });
+      const screenUsers = vue.ref([
+        { name: "参会人员1", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员11", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员12", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员13", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员14", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员15", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员16", screenAuth: true, projectAuth: true, screen: false, project: false },
+        { name: "参会人员17", screenAuth: true, projectAuth: true, screen: false, project: false }
+      ]);
+      const votes = vue.ref([
+        {
+          id: 1,
+          title: "对无纸化会议系统采购意见",
+          count: "0/20",
+          show: true,
+          open: false,
+          result: false
+        }
+      ]);
+      const services = vue.ref([
+        {
+          id: 1,
+          seat: "",
+          name: "参会人员1",
+          content: "签字笔,茶",
+          time: "2026-02-10 15:39:39",
+          status: "请响应"
+        }
+      ]);
       const topics = [
         {
           id: 1,
@@ -1578,12 +2918,27 @@ if (uni.restoreGlobal) {
       const goBack = () => {
         uni.navigateBack();
       };
-      const __returned__ = { topics, goBack, AppNavBar };
+      const __returned__ = { menus, activeKey, currentLabel, screenUsers, votes, services, topics, goBack, AppNavBar, ref: vue.ref, computed: vue.computed, get Tickets() {
+        return tickets_default;
+      }, get Monitor() {
+        return monitor_default;
+      }, get Bell() {
+        return bell_default;
+      }, get PieChart() {
+        return pie_chart_default;
+      }, get Service() {
+        return service_default;
+      }, get Operation() {
+        return operation_default;
+      }, get Connection() {
+        return connection_default;
+      } };
       Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
       return __returned__;
     }
   };
   function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_el_icon = vue.resolveComponent("el-icon");
     return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
       vue.createVNode($setup["AppNavBar"], {
         title: "会议管理",
@@ -1592,84 +2947,371 @@ if (uni.restoreGlobal) {
       }),
       vue.createElementVNode("view", { class: "content" }, [
         vue.createElementVNode("view", { class: "sidebar" }, [
-          vue.createElementVNode("view", { class: "side-item active" }, "议题管理"),
-          vue.createElementVNode("view", { class: "side-item" }, "同屏管理"),
-          vue.createElementVNode("view", { class: "side-item" }, "通知管理"),
-          vue.createElementVNode("view", { class: "side-item" }, "投票管理"),
-          vue.createElementVNode("view", { class: "side-item" }, "服务管理"),
-          vue.createElementVNode("view", { class: "side-item" }, "集中控制"),
-          vue.createElementVNode("view", { class: "side-item" }, "外部信号")
+          (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            null,
+            vue.renderList($setup.menus, (item) => {
+              return vue.createElementVNode("view", {
+                key: item.key,
+                class: vue.normalizeClass(["side-item", { active: $setup.activeKey === item.key }]),
+                onClick: ($event) => $setup.activeKey = item.key
+              }, [
+                vue.createVNode(
+                  _component_el_icon,
+                  { class: "side-icon" },
+                  {
+                    default: vue.withCtx(() => [
+                      (vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(item.icon)))
+                    ]),
+                    _: 2
+                    /* DYNAMIC */
+                  },
+                  1024
+                  /* DYNAMIC_SLOTS */
+                ),
+                vue.createElementVNode(
+                  "text",
+                  null,
+                  vue.toDisplayString(item.label),
+                  1
+                  /* TEXT */
+                )
+              ], 10, ["onClick"]);
+            }),
+            64
+            /* STABLE_FRAGMENT */
+          ))
         ]),
         vue.createElementVNode("view", { class: "main" }, [
-          vue.createElementVNode("view", { class: "main-header" }, [
-            vue.createElementVNode("text", { class: "main-title" }, "会议议题"),
-            vue.createElementVNode("view", { class: "sort" }, "排序")
-          ]),
-          vue.createElementVNode("view", { class: "table" }, [
-            vue.createElementVNode("view", { class: "row header" }, [
-              vue.createElementVNode("text", { class: "col col-index" }, "序号"),
-              vue.createElementVNode("text", { class: "col col-title" }, "标题"),
-              vue.createElementVNode("text", { class: "col col-unit" }, "汇报单位"),
-              vue.createElementVNode("text", { class: "col col-person" }, "汇报人"),
-              vue.createElementVNode("text", { class: "col col-time" }, "时间"),
-              vue.createElementVNode("text", { class: "col col-status" }, "状态")
-            ]),
-            (vue.openBlock(), vue.createElementBlock(
-              vue.Fragment,
-              null,
-              vue.renderList($setup.topics, (item) => {
-                return vue.createElementVNode("view", {
-                  class: "row",
-                  key: item.id
-                }, [
-                  vue.createElementVNode(
-                    "text",
-                    { class: "col col-index" },
-                    vue.toDisplayString(item.id),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "col col-title" },
-                    vue.toDisplayString(item.title),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "col col-unit" },
-                    vue.toDisplayString(item.unit),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "col col-person" },
-                    vue.toDisplayString(item.person),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "col col-time" },
-                    vue.toDisplayString(item.time),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "col col-status" },
-                    vue.toDisplayString(item.status),
-                    1
-                    /* TEXT */
-                  )
-                ]);
-              }),
-              64
-              /* STABLE_FRAGMENT */
-            ))
-          ])
+          $setup.activeKey === "screen" ? (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            { key: 0 },
+            [
+              vue.createElementVNode("view", { class: "section-title" }, "当前同屏"),
+              vue.createElementVNode("view", { class: "status-row" }, [
+                vue.createElementVNode("view", { class: "avatar" }),
+                vue.createElementVNode("text", null, "当前无同屏")
+              ]),
+              vue.createElementVNode("view", { class: "divider" }),
+              vue.createElementVNode("view", { class: "section-title" }, "用户权限修改"),
+              vue.createElementVNode("view", { class: "table screen-table" }, [
+                vue.createElementVNode("view", { class: "row header" }, [
+                  vue.createElementVNode("text", { class: "col" }, "姓名"),
+                  vue.createElementVNode("text", { class: "col center" }, "同屏权限"),
+                  vue.createElementVNode("text", { class: "col center" }, "投影权限"),
+                  vue.createElementVNode("text", { class: "col center" }, "同屏"),
+                  vue.createElementVNode("text", { class: "col center" }, "投影")
+                ]),
+                (vue.openBlock(true), vue.createElementBlock(
+                  vue.Fragment,
+                  null,
+                  vue.renderList($setup.screenUsers, (user) => {
+                    return vue.openBlock(), vue.createElementBlock("view", {
+                      class: "row",
+                      key: user.name
+                    }, [
+                      vue.createElementVNode("view", { class: "col name-col" }, [
+                        vue.createElementVNode("view", { class: "avatar small" }),
+                        vue.createElementVNode(
+                          "text",
+                          null,
+                          vue.toDisplayString(user.name),
+                          1
+                          /* TEXT */
+                        )
+                      ]),
+                      vue.createElementVNode("view", { class: "col center" }, [
+                        vue.createElementVNode("switch", {
+                          checked: user.screenAuth,
+                          color: "#10b8e9",
+                          onChange: ($event) => user.screenAuth = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ]),
+                      vue.createElementVNode("view", { class: "col center" }, [
+                        vue.createElementVNode("switch", {
+                          checked: user.projectAuth,
+                          color: "#10b8e9",
+                          onChange: ($event) => user.projectAuth = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ]),
+                      vue.createElementVNode("view", { class: "col center" }, [
+                        vue.createElementVNode("switch", {
+                          checked: user.screen,
+                          color: "#10b8e9",
+                          onChange: ($event) => user.screen = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ]),
+                      vue.createElementVNode("view", { class: "col center" }, [
+                        vue.createElementVNode("switch", {
+                          checked: user.project,
+                          color: "#10b8e9",
+                          onChange: ($event) => user.project = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ])
+                    ]);
+                  }),
+                  128
+                  /* KEYED_FRAGMENT */
+                ))
+              ])
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          )) : $setup.activeKey === "vote" ? (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            { key: 1 },
+            [
+              vue.createElementVNode("view", { class: "main-header" }, [
+                vue.createElementVNode("text", { class: "main-title" }, "投票列表"),
+                vue.createElementVNode("view", { class: "primary-btn" }, "新增投票")
+              ]),
+              vue.createElementVNode("view", { class: "table vote-table" }, [
+                vue.createElementVNode("view", { class: "row header" }, [
+                  vue.createElementVNode("text", { class: "col col-index" }, "序号"),
+                  vue.createElementVNode("text", { class: "col col-title" }, "标题"),
+                  vue.createElementVNode("text", { class: "col center" }, "显示"),
+                  vue.createElementVNode("text", { class: "col center" }, "开启"),
+                  vue.createElementVNode("text", { class: "col center" }, "结果")
+                ]),
+                (vue.openBlock(true), vue.createElementBlock(
+                  vue.Fragment,
+                  null,
+                  vue.renderList($setup.votes, (vote) => {
+                    return vue.openBlock(), vue.createElementBlock("view", {
+                      class: "row",
+                      key: vote.id
+                    }, [
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-index" },
+                        vue.toDisplayString(vote.id),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-title" },
+                        vue.toDisplayString(vote.title),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode("view", { class: "col center display-col" }, [
+                        vue.createElementVNode(
+                          "text",
+                          { class: "count" },
+                          vue.toDisplayString(vote.count),
+                          1
+                          /* TEXT */
+                        ),
+                        vue.createElementVNode("switch", {
+                          checked: vote.show,
+                          color: "#10b8e9",
+                          onChange: ($event) => vote.show = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ]),
+                      vue.createElementVNode("view", { class: "col center" }, [
+                        vue.createElementVNode("switch", {
+                          checked: vote.open,
+                          color: "#10b8e9",
+                          onChange: ($event) => vote.open = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ]),
+                      vue.createElementVNode("view", { class: "col center" }, [
+                        vue.createElementVNode("switch", {
+                          checked: vote.result,
+                          color: "#10b8e9",
+                          onChange: ($event) => vote.result = $event.detail.value
+                        }, null, 40, ["checked", "onChange"])
+                      ])
+                    ]);
+                  }),
+                  128
+                  /* KEYED_FRAGMENT */
+                ))
+              ])
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          )) : $setup.activeKey === "service" ? (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            { key: 2 },
+            [
+              vue.createElementVNode("view", { class: "main-header" }, [
+                vue.createElementVNode("text", { class: "main-title" }, "会议服务")
+              ]),
+              vue.createElementVNode("view", { class: "table service-table" }, [
+                vue.createElementVNode("view", { class: "row header" }, [
+                  vue.createElementVNode("text", { class: "col" }, "座位"),
+                  vue.createElementVNode("text", { class: "col" }, "姓名"),
+                  vue.createElementVNode("text", { class: "col" }, "内容"),
+                  vue.createElementVNode("text", { class: "col" }, "时间"),
+                  vue.createElementVNode("text", { class: "col center" }, "状态")
+                ]),
+                (vue.openBlock(true), vue.createElementBlock(
+                  vue.Fragment,
+                  null,
+                  vue.renderList($setup.services, (item) => {
+                    return vue.openBlock(), vue.createElementBlock("view", {
+                      class: "row",
+                      key: item.id
+                    }, [
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col" },
+                        vue.toDisplayString(item.seat),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col" },
+                        vue.toDisplayString(item.name),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col" },
+                        vue.toDisplayString(item.content),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col" },
+                        vue.toDisplayString(item.time),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col center status-link" },
+                        vue.toDisplayString(item.status),
+                        1
+                        /* TEXT */
+                      )
+                    ]);
+                  }),
+                  128
+                  /* KEYED_FRAGMENT */
+                ))
+              ])
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          )) : $setup.activeKey === "signal" ? (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            { key: 3 },
+            [
+              vue.createElementVNode("view", { class: "signal-bar" }, [
+                vue.createElementVNode("view", { class: "signal-left" }, [
+                  vue.createElementVNode("text", { class: "section-title" }, "信号源"),
+                  vue.createElementVNode("view", { class: "select-box" }, [
+                    vue.createElementVNode("text", null, "请选择视频源"),
+                    vue.createElementVNode("text", { class: "chev" }, "∨")
+                  ])
+                ]),
+                vue.createElementVNode("view", { class: "signal-actions" }, [
+                  vue.createElementVNode("view", { class: "primary-btn" }, "同屏"),
+                  vue.createElementVNode("view", { class: "primary-btn ghost" }, "投影")
+                ])
+              ]),
+              vue.createElementVNode("view", { class: "signal-screen" })
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          )) : (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            { key: 4 },
+            [
+              vue.createElementVNode("view", { class: "main-header" }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "main-title" },
+                  vue.toDisplayString($setup.currentLabel),
+                  1
+                  /* TEXT */
+                ),
+                $setup.activeKey === "topics" ? (vue.openBlock(), vue.createElementBlock("view", {
+                  key: 0,
+                  class: "primary-btn ghost"
+                }, "排序")) : vue.createCommentVNode("v-if", true)
+              ]),
+              $setup.activeKey === "topics" ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "table topic-table"
+              }, [
+                vue.createElementVNode("view", { class: "row header" }, [
+                  vue.createElementVNode("text", { class: "col col-index" }, "序号"),
+                  vue.createElementVNode("text", { class: "col col-title" }, "标题"),
+                  vue.createElementVNode("text", { class: "col col-unit" }, "汇报单位"),
+                  vue.createElementVNode("text", { class: "col col-person" }, "汇报人"),
+                  vue.createElementVNode("text", { class: "col col-time" }, "时间"),
+                  vue.createElementVNode("text", { class: "col col-status" }, "状态")
+                ]),
+                (vue.openBlock(), vue.createElementBlock(
+                  vue.Fragment,
+                  null,
+                  vue.renderList($setup.topics, (item) => {
+                    return vue.createElementVNode("view", {
+                      class: "row",
+                      key: item.id
+                    }, [
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-index" },
+                        vue.toDisplayString(item.id),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-title" },
+                        vue.toDisplayString(item.title),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-unit" },
+                        vue.toDisplayString(item.unit),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-person" },
+                        vue.toDisplayString(item.person),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-time" },
+                        vue.toDisplayString(item.time),
+                        1
+                        /* TEXT */
+                      ),
+                      vue.createElementVNode(
+                        "text",
+                        { class: "col col-status" },
+                        vue.toDisplayString(item.status),
+                        1
+                        /* TEXT */
+                      )
+                    ]);
+                  }),
+                  64
+                  /* STABLE_FRAGMENT */
+                ))
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "placeholder"
+              }, "功能建设中"))
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          ))
         ])
       ])
     ]);
@@ -2056,6 +3698,7 @@ if (uni.restoreGlobal) {
   __definePage("pages/index/index", PagesIndexIndex);
   __definePage("pages/login-admin/index", PagesLoginAdminIndex);
   __definePage("pages/login-meeting/index", PagesLoginMeetingIndex);
+  __definePage("pages/meeting-users/index", PagesMeetingUsersIndex);
   __definePage("pages/home/index", PagesHomeIndex);
   __definePage("pages/communication/index", PagesCommunicationIndex);
   __definePage("pages/service/index", PagesServiceIndex);
@@ -2077,34 +3720,6 @@ if (uni.restoreGlobal) {
   __definePage("pages/statistics/index", PagesStatisticsIndex);
   __definePage("pages/system/index", PagesSystemIndex);
   __definePage("pages/notifications/index", PagesNotificationsIndex);
-  const ON_SHOW = "onShow";
-  const ON_HIDE = "onHide";
-  const ON_LAUNCH = "onLaunch";
-  function formatAppLog(type, filename, ...args) {
-    if (uni.__log__) {
-      uni.__log__(type, filename, ...args);
-    } else {
-      console[type].apply(console, [...args, filename]);
-    }
-  }
-  const createLifeCycleHook = (lifecycle, flag = 0) => (hook, target = vue.getCurrentInstance()) => {
-    !vue.isInSSRComponentSetup && vue.injectHook(lifecycle, hook, target);
-  };
-  const onShow = /* @__PURE__ */ createLifeCycleHook(
-    ON_SHOW,
-    1 | 2
-    /* HookFlags.PAGE */
-  );
-  const onHide = /* @__PURE__ */ createLifeCycleHook(
-    ON_HIDE,
-    1 | 2
-    /* HookFlags.PAGE */
-  );
-  const onLaunch = /* @__PURE__ */ createLifeCycleHook(
-    ON_LAUNCH,
-    1
-    /* HookFlags.APP */
-  );
   const _sfc_main$2x = {
     __name: "App",
     setup(__props, { expose: __expose }) {
@@ -5965,661 +7580,6 @@ usage: app.provide(ZINDEX_INJECTION_KEY, { current: 0 })`
     }
   });
   const ElAffix = withInstall(_sfc_main$2v);
-  /*! Element Plus Icons Vue v2.3.2 */
-  var _sfc_main6 = /* @__PURE__ */ vue.defineComponent({
-    name: "ArrowDown",
-    __name: "arrow-down",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M831.872 340.864 512 652.672 192.128 340.864a30.59 30.59 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.59 30.59 0 0 0-42.752 0z"
-        })
-      ]));
-    }
-  }), arrow_down_default = _sfc_main6;
-  var _sfc_main8 = /* @__PURE__ */ vue.defineComponent({
-    name: "ArrowLeft",
-    __name: "arrow-left",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M609.408 149.376 277.76 489.6a32 32 0 0 0 0 44.672l331.648 340.352a29.12 29.12 0 0 0 41.728 0 30.59 30.59 0 0 0 0-42.752L339.264 511.936l311.872-319.872a30.59 30.59 0 0 0 0-42.688 29.12 29.12 0 0 0-41.728 0"
-        })
-      ]));
-    }
-  }), arrow_left_default = _sfc_main8;
-  var _sfc_main10 = /* @__PURE__ */ vue.defineComponent({
-    name: "ArrowRight",
-    __name: "arrow-right",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M340.864 149.312a30.59 30.59 0 0 0 0 42.752L652.736 512 340.864 831.872a30.59 30.59 0 0 0 0 42.752 29.12 29.12 0 0 0 41.728 0L714.24 534.336a32 32 0 0 0 0-44.672L382.592 149.376a29.12 29.12 0 0 0-41.728 0z"
-        })
-      ]));
-    }
-  }), arrow_right_default = _sfc_main10;
-  var _sfc_main12 = /* @__PURE__ */ vue.defineComponent({
-    name: "ArrowUp",
-    __name: "arrow-up",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m488.832 344.32-339.84 356.672a32 32 0 0 0 0 44.16l.384.384a29.44 29.44 0 0 0 42.688 0l320-335.872 319.872 335.872a29.44 29.44 0 0 0 42.688 0l.384-.384a32 32 0 0 0 0-44.16L535.168 344.32a32 32 0 0 0-46.336 0"
-        })
-      ]));
-    }
-  }), arrow_up_default = _sfc_main12;
-  var _sfc_main14 = /* @__PURE__ */ vue.defineComponent({
-    name: "Back",
-    __name: "back",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M224 480h640a32 32 0 1 1 0 64H224a32 32 0 0 1 0-64"
-        }),
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m237.248 512 265.408 265.344a32 32 0 0 1-45.312 45.312l-288-288a32 32 0 0 1 0-45.312l288-288a32 32 0 1 1 45.312 45.312z"
-        })
-      ]));
-    }
-  }), back_default = _sfc_main14;
-  var _sfc_main29 = /* @__PURE__ */ vue.defineComponent({
-    name: "Calendar",
-    __name: "calendar",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M128 384v512h768V192H768v32a32 32 0 1 1-64 0v-32H320v32a32 32 0 0 1-64 0v-32H128v128h768v64zm192-256h384V96a32 32 0 1 1 64 0v32h160a32 32 0 0 1 32 32v768a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h160V96a32 32 0 0 1 64 0zm-32 384h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m192-192h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m192-192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64"
-        })
-      ]));
-    }
-  }), calendar_default = _sfc_main29;
-  var _sfc_main34 = /* @__PURE__ */ vue.defineComponent({
-    name: "CaretRight",
-    __name: "caret-right",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M384 192v640l384-320.064z"
-        })
-      ]));
-    }
-  }), caret_right_default = _sfc_main34;
-  var _sfc_main35 = /* @__PURE__ */ vue.defineComponent({
-    name: "CaretTop",
-    __name: "caret-top",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 320 192 704h639.936z"
-        })
-      ]));
-    }
-  }), caret_top_default = _sfc_main35;
-  var _sfc_main43 = /* @__PURE__ */ vue.defineComponent({
-    name: "Check",
-    __name: "check",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M406.656 706.944 195.84 496.256a32 32 0 1 0-45.248 45.248l256 256 512-512a32 32 0 0 0-45.248-45.248L406.592 706.944z"
-        })
-      ]));
-    }
-  }), check_default = _sfc_main43;
-  var _sfc_main48 = /* @__PURE__ */ vue.defineComponent({
-    name: "CircleCheckFilled",
-    __name: "circle-check-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.27 38.27 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336z"
-        })
-      ]));
-    }
-  }), circle_check_filled_default = _sfc_main48;
-  var _sfc_main49 = /* @__PURE__ */ vue.defineComponent({
-    name: "CircleCheck",
-    __name: "circle-check",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 896a384 384 0 1 0 0-768 384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896 448 448 0 0 1 0 896"
-        }),
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M745.344 361.344a32 32 0 0 1 45.312 45.312l-288 288a32 32 0 0 1-45.312 0l-160-160a32 32 0 1 1 45.312-45.312L480 626.752z"
-        })
-      ]));
-    }
-  }), circle_check_default = _sfc_main49;
-  var _sfc_main50 = /* @__PURE__ */ vue.defineComponent({
-    name: "CircleCloseFilled",
-    __name: "circle-close-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m0 393.664L407.936 353.6a38.4 38.4 0 1 0-54.336 54.336L457.664 512 353.6 616.064a38.4 38.4 0 1 0 54.336 54.336L512 566.336 616.064 670.4a38.4 38.4 0 1 0 54.336-54.336L566.336 512 670.4 407.936a38.4 38.4 0 1 0-54.336-54.336z"
-        })
-      ]));
-    }
-  }), circle_close_filled_default = _sfc_main50;
-  var _sfc_main51 = /* @__PURE__ */ vue.defineComponent({
-    name: "CircleClose",
-    __name: "circle-close",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m466.752 512-90.496-90.496a32 32 0 0 1 45.248-45.248L512 466.752l90.496-90.496a32 32 0 1 1 45.248 45.248L557.248 512l90.496 90.496a32 32 0 1 1-45.248 45.248L512 557.248l-90.496 90.496a32 32 0 0 1-45.248-45.248z"
-        }),
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 896a384 384 0 1 0 0-768 384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896 448 448 0 0 1 0 896"
-        })
-      ]));
-    }
-  }), circle_close_default = _sfc_main51;
-  var _sfc_main54 = /* @__PURE__ */ vue.defineComponent({
-    name: "Clock",
-    __name: "clock",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 896a384 384 0 1 0 0-768 384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896 448 448 0 0 1 0 896"
-        }),
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M480 256a32 32 0 0 1 32 32v256a32 32 0 0 1-64 0V288a32 32 0 0 1 32-32"
-        }),
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M480 512h256q32 0 32 32t-32 32H480q-32 0-32-32t32-32"
-        })
-      ]));
-    }
-  }), clock_default = _sfc_main54;
-  var _sfc_main56 = /* @__PURE__ */ vue.defineComponent({
-    name: "Close",
-    __name: "close",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"
-        })
-      ]));
-    }
-  }), close_default = _sfc_main56;
-  var _sfc_main72 = /* @__PURE__ */ vue.defineComponent({
-    name: "DArrowLeft",
-    __name: "d-arrow-left",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M529.408 149.376a29.12 29.12 0 0 1 41.728 0 30.59 30.59 0 0 1 0 42.688L259.264 511.936l311.872 319.936a30.59 30.59 0 0 1-.512 43.264 29.12 29.12 0 0 1-41.216-.512L197.76 534.272a32 32 0 0 1 0-44.672zm256 0a29.12 29.12 0 0 1 41.728 0 30.59 30.59 0 0 1 0 42.688L515.264 511.936l311.872 319.936a30.59 30.59 0 0 1-.512 43.264 29.12 29.12 0 0 1-41.216-.512L453.76 534.272a32 32 0 0 1 0-44.672z"
-        })
-      ]));
-    }
-  }), d_arrow_left_default = _sfc_main72;
-  var _sfc_main73 = /* @__PURE__ */ vue.defineComponent({
-    name: "DArrowRight",
-    __name: "d-arrow-right",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M452.864 149.312a29.12 29.12 0 0 1 41.728.064L826.24 489.664a32 32 0 0 1 0 44.672L494.592 874.624a29.12 29.12 0 0 1-41.728 0 30.59 30.59 0 0 1 0-42.752L764.736 512 452.864 192a30.59 30.59 0 0 1 0-42.688m-256 0a29.12 29.12 0 0 1 41.728.064L570.24 489.664a32 32 0 0 1 0 44.672L238.592 874.624a29.12 29.12 0 0 1-41.728 0 30.59 30.59 0 0 1 0-42.752L508.736 512 196.864 192a30.59 30.59 0 0 1 0-42.688"
-        })
-      ]));
-    }
-  }), d_arrow_right_default = _sfc_main73;
-  var _sfc_main80 = /* @__PURE__ */ vue.defineComponent({
-    name: "Delete",
-    __name: "delete",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"
-        })
-      ]));
-    }
-  }), delete_default = _sfc_main80;
-  var _sfc_main90 = /* @__PURE__ */ vue.defineComponent({
-    name: "Document",
-    __name: "document",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M832 384H576V128H192v768h640zm-26.496-64L640 154.496V320zM160 64h480l256 256v608a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h160v64H320zm0 384h384v64H320z"
-        })
-      ]));
-    }
-  }), document_default = _sfc_main90;
-  var _sfc_main118 = /* @__PURE__ */ vue.defineComponent({
-    name: "FullScreen",
-    __name: "full-screen",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m160 96.064 192 .192a32 32 0 0 1 0 64l-192-.192V352a32 32 0 0 1-64 0V96h64zm0 831.872V928H96V672a32 32 0 1 1 64 0v191.936l192-.192a32 32 0 1 1 0 64zM864 96.064V96h64v256a32 32 0 1 1-64 0V160.064l-192 .192a32 32 0 1 1 0-64zm0 831.872-192-.192a32 32 0 0 1 0-64l192 .192V672a32 32 0 1 1 64 0v256h-64z"
-        })
-      ]));
-    }
-  }), full_screen_default = _sfc_main118;
-  var _sfc_main133 = /* @__PURE__ */ vue.defineComponent({
-    name: "Hide",
-    __name: "hide",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M876.8 156.8c0-9.6-3.2-16-9.6-22.4s-12.8-9.6-22.4-9.6-16 3.2-22.4 9.6L736 220.8c-64-32-137.6-51.2-224-60.8-160 16-288 73.6-377.6 176S0 496 0 512s48 73.6 134.4 176c22.4 25.6 44.8 48 73.6 67.2l-86.4 89.6c-6.4 6.4-9.6 12.8-9.6 22.4s3.2 16 9.6 22.4 12.8 9.6 22.4 9.6 16-3.2 22.4-9.6l704-710.4c3.2-6.4 6.4-12.8 6.4-22.4m-646.4 528Q115.2 579.2 76.8 512q43.2-72 153.6-172.8C304 272 400 230.4 512 224c64 3.2 124.8 19.2 176 44.8l-54.4 54.4C598.4 300.8 560 288 512 288c-64 0-115.2 22.4-160 64s-64 96-64 160c0 48 12.8 89.6 35.2 124.8L256 707.2c-9.6-6.4-19.2-16-25.6-22.4m140.8-96Q352 555.2 352 512c0-44.8 16-83.2 48-112s67.2-48 112-48c28.8 0 54.4 6.4 73.6 19.2zM889.599 336c-12.8-16-28.8-28.8-41.6-41.6l-48 48c73.6 67.2 124.8 124.8 150.4 169.6q-43.2 72-153.6 172.8c-73.6 67.2-172.8 108.8-284.8 115.2-51.2-3.2-99.2-12.8-140.8-28.8l-48 48c57.6 22.4 118.4 38.4 188.8 44.8 160-16 288-73.6 377.6-176S1024 528 1024 512s-48.001-73.6-134.401-176"
-        }),
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M511.998 672c-12.8 0-25.6-3.2-38.4-6.4l-51.2 51.2c28.8 12.8 57.6 19.2 89.6 19.2 64 0 115.2-22.4 160-64 41.6-41.6 64-96 64-160 0-32-6.4-64-19.2-89.6l-51.2 51.2c3.2 12.8 6.4 25.6 6.4 38.4 0 44.8-16 83.2-48 112s-67.2 48-112 48"
-        })
-      ]));
-    }
-  }), hide_default = _sfc_main133;
-  var _sfc_main143 = /* @__PURE__ */ vue.defineComponent({
-    name: "InfoFilled",
-    __name: "info-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a448 448 0 1 1 0 896.064A448 448 0 0 1 512 64m67.2 275.072c33.28 0 60.288-23.104 60.288-57.344s-27.072-57.344-60.288-57.344c-33.28 0-60.16 23.104-60.16 57.344s26.88 57.344 60.16 57.344M590.912 699.2c0-6.848 2.368-24.64 1.024-34.752l-52.608 60.544c-10.88 11.456-24.512 19.392-30.912 17.28a12.99 12.99 0 0 1-8.256-14.72l87.68-276.992c7.168-35.136-12.544-67.2-54.336-71.296-44.096 0-108.992 44.736-148.48 101.504 0 6.784-1.28 23.68.064 33.792l52.544-60.608c10.88-11.328 23.552-19.328 29.952-17.152a12.8 12.8 0 0 1 7.808 16.128L388.48 728.576c-10.048 32.256 8.96 63.872 55.04 71.04 67.84 0 107.904-43.648 147.456-100.416z"
-        })
-      ]));
-    }
-  }), info_filled_default = _sfc_main143;
-  var _sfc_main150 = /* @__PURE__ */ vue.defineComponent({
-    name: "Loading",
-    __name: "loading",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a32 32 0 0 1 32 32v192a32 32 0 0 1-64 0V96a32 32 0 0 1 32-32m0 640a32 32 0 0 1 32 32v192a32 32 0 1 1-64 0V736a32 32 0 0 1 32-32m448-192a32 32 0 0 1-32 32H736a32 32 0 1 1 0-64h192a32 32 0 0 1 32 32m-640 0a32 32 0 0 1-32 32H96a32 32 0 0 1 0-64h192a32 32 0 0 1 32 32M195.2 195.2a32 32 0 0 1 45.248 0L376.32 331.008a32 32 0 0 1-45.248 45.248L195.2 240.448a32 32 0 0 1 0-45.248m452.544 452.544a32 32 0 0 1 45.248 0L828.8 783.552a32 32 0 0 1-45.248 45.248L647.744 692.992a32 32 0 0 1 0-45.248M828.8 195.264a32 32 0 0 1 0 45.184L692.992 376.32a32 32 0 0 1-45.248-45.248l135.808-135.808a32 32 0 0 1 45.248 0m-452.544 452.48a32 32 0 0 1 0 45.248L240.448 828.8a32 32 0 0 1-45.248-45.248l135.808-135.808a32 32 0 0 1 45.248 0"
-        })
-      ]));
-    }
-  }), loading_default = _sfc_main150;
-  var _sfc_main169 = /* @__PURE__ */ vue.defineComponent({
-    name: "Minus",
-    __name: "minus",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M128 544h768a32 32 0 1 0 0-64H128a32 32 0 0 0 0 64"
-        })
-      ]));
-    }
-  }), minus_default = _sfc_main169;
-  var _sfc_main174 = /* @__PURE__ */ vue.defineComponent({
-    name: "MoreFilled",
-    __name: "more-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M176 416a112 112 0 1 1 0 224 112 112 0 0 1 0-224m336 0a112 112 0 1 1 0 224 112 112 0 0 1 0-224m336 0a112 112 0 1 1 0 224 112 112 0 0 1 0-224"
-        })
-      ]));
-    }
-  }), more_filled_default = _sfc_main174;
-  var _sfc_main175 = /* @__PURE__ */ vue.defineComponent({
-    name: "More",
-    __name: "more",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M176 416a112 112 0 1 0 0 224 112 112 0 0 0 0-224m0 64a48 48 0 1 1 0 96 48 48 0 0 1 0-96m336-64a112 112 0 1 1 0 224 112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96 48 48 0 0 0 0-96m336-64a112 112 0 1 1 0 224 112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96 48 48 0 0 0 0-96"
-        })
-      ]));
-    }
-  }), more_default = _sfc_main175;
-  var _sfc_main195 = /* @__PURE__ */ vue.defineComponent({
-    name: "PictureFilled",
-    __name: "picture-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M96 896a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h832a32 32 0 0 1 32 32v704a32 32 0 0 1-32 32zm315.52-228.48-68.928-68.928a32 32 0 0 0-45.248 0L128 768.064h778.688l-242.112-290.56a32 32 0 0 0-49.216 0L458.752 665.408a32 32 0 0 1-47.232 2.112M256 384a96 96 0 1 0 192.064-.064A96 96 0 0 0 256 384"
-        })
-      ]));
-    }
-  }), picture_filled_default = _sfc_main195;
-  var _sfc_main201 = /* @__PURE__ */ vue.defineComponent({
-    name: "Plus",
-    __name: "plus",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64z"
-        })
-      ]));
-    }
-  }), plus_default = _sfc_main201;
-  var _sfc_main211 = /* @__PURE__ */ vue.defineComponent({
-    name: "QuestionFilled",
-    __name: "question-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m23.744 191.488c-52.096 0-92.928 14.784-123.2 44.352-30.976 29.568-45.76 70.4-45.76 122.496h80.256c0-29.568 5.632-52.8 17.6-68.992 13.376-19.712 35.2-28.864 66.176-28.864 23.936 0 42.944 6.336 56.32 19.712 12.672 13.376 19.712 31.68 19.712 54.912 0 17.6-6.336 34.496-19.008 49.984l-8.448 9.856c-45.76 40.832-73.216 70.4-82.368 89.408-9.856 19.008-14.08 42.24-14.08 68.992v9.856h80.96v-9.856c0-16.896 3.52-31.68 10.56-45.76 6.336-12.672 15.488-24.64 28.16-35.2 33.792-29.568 54.208-48.576 60.544-55.616 16.896-22.528 26.048-51.392 26.048-86.592q0-64.416-42.24-101.376c-28.16-25.344-65.472-37.312-111.232-37.312m-12.672 406.208a54.27 54.27 0 0 0-38.72 14.784 49.4 49.4 0 0 0-15.488 38.016c0 15.488 4.928 28.16 15.488 38.016A54.85 54.85 0 0 0 523.072 768c15.488 0 28.16-4.928 38.72-14.784a51.52 51.52 0 0 0 16.192-38.72 51.97 51.97 0 0 0-15.488-38.016 55.94 55.94 0 0 0-39.424-14.784"
-        })
-      ]));
-    }
-  }), question_filled_default = _sfc_main211;
-  var _sfc_main215 = /* @__PURE__ */ vue.defineComponent({
-    name: "RefreshLeft",
-    __name: "refresh-left",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M289.088 296.704h92.992a32 32 0 0 1 0 64H232.96a32 32 0 0 1-32-32V179.712a32 32 0 0 1 64 0v50.56a384 384 0 0 1 643.84 282.88 384 384 0 0 1-383.936 384 384 384 0 0 1-384-384h64a320 320 0 1 0 640 0 320 320 0 0 0-555.712-216.448z"
-        })
-      ]));
-    }
-  }), refresh_left_default = _sfc_main215;
-  var _sfc_main216 = /* @__PURE__ */ vue.defineComponent({
-    name: "RefreshRight",
-    __name: "refresh-right",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M784.512 230.272v-50.56a32 32 0 1 1 64 0v149.056a32 32 0 0 1-32 32H667.52a32 32 0 1 1 0-64h92.992A320 320 0 1 0 524.8 833.152a320 320 0 0 0 320-320h64a384 384 0 0 1-384 384 384 384 0 0 1-384-384 384 384 0 0 1 643.712-282.88"
-        })
-      ]));
-    }
-  }), refresh_right_default = _sfc_main216;
-  var _sfc_main222 = /* @__PURE__ */ vue.defineComponent({
-    name: "ScaleToOriginal",
-    __name: "scale-to-original",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M813.176 180.706a60.235 60.235 0 0 1 60.236 60.235v481.883a60.235 60.235 0 0 1-60.236 60.235H210.824a60.235 60.235 0 0 1-60.236-60.235V240.94a60.235 60.235 0 0 1 60.236-60.235h602.352zm0-60.235H210.824A120.47 120.47 0 0 0 90.353 240.94v481.883a120.47 120.47 0 0 0 120.47 120.47h602.353a120.47 120.47 0 0 0 120.471-120.47V240.94a120.47 120.47 0 0 0-120.47-120.47zm-120.47 180.705a30.12 30.12 0 0 0-30.118 30.118v301.177a30.118 30.118 0 0 0 60.236 0V331.294a30.12 30.12 0 0 0-30.118-30.118m-361.412 0a30.12 30.12 0 0 0-30.118 30.118v301.177a30.118 30.118 0 1 0 60.236 0V331.294a30.12 30.12 0 0 0-30.118-30.118M512 361.412a30.12 30.12 0 0 0-30.118 30.117v30.118a30.118 30.118 0 0 0 60.236 0V391.53A30.12 30.12 0 0 0 512 361.412M512 512a30.12 30.12 0 0 0-30.118 30.118v30.117a30.118 30.118 0 0 0 60.236 0v-30.117A30.12 30.12 0 0 0 512 512"
-        })
-      ]));
-    }
-  }), scale_to_original_default = _sfc_main222;
-  var _sfc_main225 = /* @__PURE__ */ vue.defineComponent({
-    name: "Search",
-    __name: "search",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704"
-        })
-      ]));
-    }
-  }), search_default = _sfc_main225;
-  var _sfc_main242 = /* @__PURE__ */ vue.defineComponent({
-    name: "SortDown",
-    __name: "sort-down",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M576 96v709.568L333.312 562.816A32 32 0 1 0 288 608l297.408 297.344A32 32 0 0 0 640 882.688V96a32 32 0 0 0-64 0"
-        })
-      ]));
-    }
-  }), sort_down_default = _sfc_main242;
-  var _sfc_main243 = /* @__PURE__ */ vue.defineComponent({
-    name: "SortUp",
-    __name: "sort-up",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M384 141.248V928a32 32 0 1 0 64 0V218.56l242.688 242.688A32 32 0 1 0 736 416L438.592 118.656A32 32 0 0 0 384 141.248"
-        })
-      ]));
-    }
-  }), sort_up_default = _sfc_main243;
-  var _sfc_main246 = /* @__PURE__ */ vue.defineComponent({
-    name: "StarFilled",
-    __name: "star-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M313.6 924.48a70.4 70.4 0 0 1-74.152-5.365 70.4 70.4 0 0 1-27.992-68.875l37.888-220.928L88.96 472.96a70.4 70.4 0 0 1 3.788-104.225A70.4 70.4 0 0 1 128 352.896l221.76-32.256 99.2-200.96a70.4 70.4 0 0 1 100.246-28.595 70.4 70.4 0 0 1 25.962 28.595l99.2 200.96 221.824 32.256a70.4 70.4 0 0 1 39.04 120.064L774.72 629.376l37.888 220.928a70.4 70.4 0 0 1-102.144 74.24L512 820.096l-198.4 104.32z"
-        })
-      ]));
-    }
-  }), star_filled_default = _sfc_main246;
-  var _sfc_main247 = /* @__PURE__ */ vue.defineComponent({
-    name: "Star",
-    __name: "star",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m512 747.84 228.16 119.936a6.4 6.4 0 0 0 9.28-6.72l-43.52-254.08 184.512-179.904a6.4 6.4 0 0 0-3.52-10.88l-255.104-37.12L517.76 147.904a6.4 6.4 0 0 0-11.52 0L392.192 379.072l-255.104 37.12a6.4 6.4 0 0 0-3.52 10.88L318.08 606.976l-43.584 254.08a6.4 6.4 0 0 0 9.28 6.72zM313.6 924.48a70.4 70.4 0 0 1-102.144-74.24l37.888-220.928L88.96 472.96A70.4 70.4 0 0 1 128 352.896l221.76-32.256 99.2-200.96a70.4 70.4 0 0 1 126.208 0l99.2 200.96 221.824 32.256a70.4 70.4 0 0 1 39.04 120.064L774.72 629.376l37.888 220.928a70.4 70.4 0 0 1-102.144 74.24L512 820.096l-198.4 104.32z"
-        })
-      ]));
-    }
-  }), star_default = _sfc_main247;
-  var _sfc_main249 = /* @__PURE__ */ vue.defineComponent({
-    name: "SuccessFilled",
-    __name: "success-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.27 38.27 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336z"
-        })
-      ]));
-    }
-  }), success_filled_default = _sfc_main249;
-  var _sfc_main283 = /* @__PURE__ */ vue.defineComponent({
-    name: "View",
-    __name: "view",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 160c320 0 512 352 512 352S832 864 512 864 0 512 0 512s192-352 512-352m0 64c-225.28 0-384.128 208.064-436.8 288 52.608 79.872 211.456 288 436.8 288 225.28 0 384.128-208.064 436.8-288-52.608-79.872-211.456-288-436.8-288m0 64a224 224 0 1 1 0 448 224 224 0 0 1 0-448m0 64a160.19 160.19 0 0 0-160 160c0 88.192 71.744 160 160 160s160-71.808 160-160-71.744-160-160-160"
-        })
-      ]));
-    }
-  }), view_default = _sfc_main283;
-  var _sfc_main287 = /* @__PURE__ */ vue.defineComponent({
-    name: "WarningFilled",
-    __name: "warning-filled",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m0 192a58.43 58.43 0 0 0-58.24 63.744l23.36 256.384a35.072 35.072 0 0 0 69.76 0l23.296-256.384A58.43 58.43 0 0 0 512 256m0 512a51.2 51.2 0 1 0 0-102.4 51.2 51.2 0 0 0 0 102.4"
-        })
-      ]));
-    }
-  }), warning_filled_default = _sfc_main287;
-  var _sfc_main292 = /* @__PURE__ */ vue.defineComponent({
-    name: "ZoomIn",
-    __name: "zoom-in",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704m-32-384v-96a32 32 0 0 1 64 0v96h96a32 32 0 0 1 0 64h-96v96a32 32 0 0 1-64 0v-96h-96a32 32 0 0 1 0-64z"
-        })
-      ]));
-    }
-  }), zoom_in_default = _sfc_main292;
-  var _sfc_main293 = /* @__PURE__ */ vue.defineComponent({
-    name: "ZoomOut",
-    __name: "zoom-out",
-    setup(__props) {
-      return (_ctx, _cache) => (vue.openBlock(), vue.createElementBlock("svg", {
-        xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 1024 1024"
-      }, [
-        vue.createElementVNode("path", {
-          fill: "currentColor",
-          d: "m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704M352 448h256a32 32 0 0 1 0 64H352a32 32 0 0 1 0-64"
-        })
-      ]));
-    }
-  }), zoom_out_default = _sfc_main293;
   const iconPropType = definePropType([
     String,
     Object,

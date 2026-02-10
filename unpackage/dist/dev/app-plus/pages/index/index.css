@@ -39,7 +39,7 @@ body {
   padding: 0 6vw;
 }
 .title-cn {
-  font-size: 2.625rem;
+  font-size: 3.75rem;
   letter-spacing: 0.375rem;
   font-weight: 600;
   text-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
@@ -80,6 +80,7 @@ body {
   letter-spacing: 0.0625rem;
 }
 .settings {
+  font-size: 1.25rem;
   padding: 0;
   border: none;
   background: transparent;
@@ -106,26 +107,17 @@ body {
   justify-content: space-between;
   box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.25);
 }
-.modal-step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
+.modal-steps {
   margin-top: 0.3125rem;
+  color: #1d4ed8;
 }
-.step-item {
-  width: 1.375rem;
-  height: 1.375rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.modal-steps .el-step__head.is-process,
+.modal-steps .el-step__head.is-finish {
+  border-color: #3290f2;
+  color: #3290f2;
+}
+.modal-steps .el-step__title {
   font-size: 0.6875rem;
-  background: #cccccc;
-  color: #ffffff;
-}
-.step-item.active {
-  background: #3290f2;
 }
 .form {
   flex: 1;
@@ -152,36 +144,21 @@ body {
   color: #2b2b2b;
   flex: 1;
 }
-.select {
+.room-select {
   flex: 1;
-  border: 0.03125rem solid #3290f2;
+}
+.room-select .el-select__wrapper {
   border-radius: 0.25rem;
-  padding: 0.4375rem 0.5rem;
+  box-shadow: 0 0 0 0.03125rem #3290f2 inset;
+  padding: 0.3125rem 0.375rem;
+  min-height: 1.75rem;
+}
+.room-select .el-select__selected-item {
+  color: #3290f2;
   font-size: 0.8125rem;
-  color: #3290f2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
-.select-arrow {
-  font-size: 0.625rem;
-  color: #3290f2;
-}
-.select-menu {
-  margin-top: 0.375rem;
-  border: 0.03125rem solid rgba(50, 144, 242, 0.3);
-  border-radius: 0.25rem;
-  overflow: hidden;
-}
-.select-item {
-  padding: 0.4375rem 0.5rem;
-  font-size: 0.75rem;
-  color: #2b2b2b;
-  background: #ffffff;
-  border-bottom: 0.03125rem solid rgba(50, 144, 242, 0.1);
-}
-.select-item:last-child {
-  border-bottom: none;
+.room-select-popper .el-select-dropdown__item.is-selected {
+  font-weight: 400;
 }
 .modal-actions {
   display: flex;
@@ -190,11 +167,11 @@ body {
   gap: 0.625rem;
 }
 .btn {
-  background: #3290f2;
-  color: #fff;
+  background: #fff;
+  color: #3290f2;
   border: 0.03125rem solid #3290f2;
-  border-radius: 31.21875rem;
-  padding: 0.5rem 1.4375rem;
+  border-radius: 0.3125rem;
+  padding: 0.3125rem 2.1875rem;
   font-size: 0.75rem;
   letter-spacing: 0.0625rem;
 }

@@ -1,0 +1,15 @@
+{
+  "hash": "ccc85bf2",
+  "configHash": "dc13a13a",
+  "lockfileHash": "65444448",
+  "browserHash": "88992971",
+  "optimized": {
+    "uview-plus": {
+      "src": "../../../../../node_modules/uview-plus/index.js",
+      "file": "uview-plus.js",
+      "fileHash": "a40e6df1",
+      "needsInterop": false
+    }
+  },
+  "chunks": {}
+}

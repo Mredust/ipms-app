@@ -1,0 +1,53 @@
+/* 水平间距 */
+/* 水平间距 */
+.page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 0.75rem 1rem;
+  box-sizing: border-box;
+}
+.header {
+  background: #fff;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.3125rem 0.75rem rgba(15, 23, 42, 0.06);
+}
+.title {
+  font-size: 0.9375rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+.card {
+  margin-top: 0.625rem;
+  background: #fff;
+  border-radius: 0.5625rem;
+  padding: 0.875rem;
+  box-shadow: 0 0.375rem 0.75rem rgba(15, 23, 42, 0.06);
+}
+.result {
+  display: grid;
+  grid-template-columns: 4.375rem 1fr 3.125rem;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.5625rem;
+}
+.label {
+  font-size: 0.75rem;
+  color: #0f172a;
+}
+.bar {
+  height: 0.4375rem;
+  background: #e2e8f0;
+  border-radius: 31.21875rem;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: #3290f2;
+  border-radius: 31.21875rem;
+}
+.percent {
+  font-size: 0.75rem;
+  color: #3290f2;
+  text-align: right;
+}

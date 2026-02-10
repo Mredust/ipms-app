@@ -19,6 +19,7 @@
 
 <style lang="scss">
 	/*每个页面公共css */
+  @import "@/uni_modules/uview-plus/index.scss";
 	@import "@/uni_modules/uni-scss/index.scss";
 	/* #ifndef APP-NVUE */
 	@import "@/static/customicons.css";

@@ -1,157 +1,197 @@
 {
-	"pages": [{
-		"path": "pages/index/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/login-admin/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/login-meeting/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/home/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/communication/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/service/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/agenda/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/agenda-files/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/materials/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/attendees/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/vote/list",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/vote/detail-2",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/vote/detail-3",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/vote/detail-custom",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/vote/result-2",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/vote/result-3",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/management/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/space/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/checkin/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/history/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/summary/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/statistics/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/system/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}, {
-		"path": "pages/notifications/index",
-		"style": {
-			"navigationBarTitleText": "",
-			"navigationStyle": "custom"
-		}
-	}],
-	"globalStyle": {
-		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "",
-		"navigationBarBackgroundColor": "#F8F8F8",
-		"backgroundColor": "#F8F8F8",
-		"app-plus": {
-			"background": "#efeff4"
-		},
-		"pageOrientation": "landscape"
-	}
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u--(.*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue",
+      "^up-(.*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue",
+      "^u-([^-].*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login-admin/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login-meeting/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/meeting-users/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/communication/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/service/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/agenda/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/agenda-files/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/materials/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/attendees/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/vote/list",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/vote/detail-2",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/vote/detail-3",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/vote/detail-custom",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/vote/result-2",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/vote/result-3",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/management/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/space/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/checkin/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/history/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/summary/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/system/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/notifications/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8",
+    "app-plus": {
+      "background": "#efeff4"
+    },
+    "pageOrientation": "landscape"
+  }
 }

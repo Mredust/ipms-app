@@ -1,0 +1,165 @@
+/* 水平间距 */
+/* 水平间距 */
+.nav-bar[data-v-ba163d00] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 0.75rem;
+  background: #ffffff;
+  border-bottom: 0.03125rem solid #e5e7eb;
+  box-shadow: 0 0.1875rem 0.5rem rgba(15, 23, 42, 0.06);
+  position: relative;
+}
+.nav-left[data-v-ba163d00] {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #3290f2;
+  font-size: 0.75rem;
+  min-width: 3.75rem;
+}
+.nav-left.placeholder[data-v-ba163d00] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.left-icon[data-v-ba163d00] {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.nav-title[data-v-ba163d00] {
+  flex: 1;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: #111827;
+  font-weight: 600;
+}
+.nav-right[data-v-ba163d00] {
+  min-width: 3.75rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  color: #475569;
+  font-size: 0.75rem;
+}
+/* 水平间距 */
+/* 水平间距 */
+.page {
+  min-height: 100vh;
+  background: #f2f4f7;
+}
+.content {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem 0.75rem;
+  box-sizing: border-box;
+  height: calc(100vh - 2.75rem);
+}
+.left {
+  width: 26vw;
+  min-width: 6.875rem;
+  background: #ffffff;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.3125rem 0.75rem rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.search {
+  padding: 0.375rem;
+  background: #f8fafc;
+  border-bottom: 0.03125rem solid #e5e7eb;
+}
+.people {
+  flex: 1;
+}
+.person {
+  padding: 0.5625rem 0.5rem;
+  border-bottom: 0.03125rem solid #eef2f7;
+  font-size: 0.75rem;
+  color: #475569;
+}
+.person.active {
+  background: #e0efff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.person-name {
+  letter-spacing: 0.03125rem;
+}
+.right {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.3125rem 0.75rem rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+.chat-tip {
+  align-self: flex-end;
+  background: #2f8ef4;
+  color: #ffffff;
+  padding: 0.3125rem 0.5rem;
+  border-radius: 0.1875rem;
+  font-size: 0.6875rem;
+  margin-bottom: 0.375rem;
+}
+.chat-body {
+  flex: 1;
+  padding: 0.25rem 0.125rem;
+}
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+}
+.msg.self {
+  flex-direction: row-reverse;
+}
+.avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #cbd5f5;
+  flex-shrink: 0;
+}
+.bubble {
+  max-width: 60%;
+  background: #f1f5f9;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+}
+.msg.self .bubble {
+  background: #2f8ef4;
+  color: #ffffff;
+}
+.msg-meta {
+  font-size: 0.625rem;
+  color: rgba(71, 85, 105, 0.7);
+  margin-bottom: 0.1875rem;
+}
+.msg.self .msg-meta {
+  color: rgba(255, 255, 255, 0.8);
+}
+.msg-text {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.chat-input {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  padding-top: 0.375rem;
+  border-top: 0.03125rem solid #e5e7eb;
+}
+.search .el-input__wrapper,
+.chat-input .el-input__wrapper {
+  box-shadow: none;
+  border: 0.03125rem solid #cbd5f5;
+}
+.chat-input .el-button {
+  background: #2f8ef4;
+  border-color: #2f8ef4;
+}

@@ -1,0 +1,44 @@
+/* 水平间距 */
+/* 水平间距 */
+.page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 0.75rem 1rem;
+  box-sizing: border-box;
+}
+.header {
+  background: #fff;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.3125rem 0.75rem rgba(15, 23, 42, 0.06);
+}
+.title {
+  font-size: 0.9375rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+.tip {
+  margin-left: 0.5rem;
+  font-size: 0.6875rem;
+  color: #64748b;
+}
+.list {
+  margin-top: 0.625rem;
+}
+.item {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.6875rem 0.75rem;
+  margin-bottom: 0.5rem;
+  border: 0.03125rem solid rgba(50, 144, 242, 0.12);
+}
+.item-title {
+  font-size: 0.8125rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+.item-meta {
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  color: #64748b;
+}
