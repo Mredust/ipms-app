@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <view class="page">
     <view class="landscape">
       <view class="bg"></view>
@@ -6,7 +6,7 @@
       <view class="content">
         <view class="title-cn">欢迎参会</view>
         <view class="title-en">WELCOME TO THE MEETING</view>
-        <view class="slogan-cn">绽放会议光芒，成就灿烂人生</view>
+        <view class="slogan-cn">绽放会议光芒，成就璀璨人生</view>
         <view class="slogan-en">BLOOMING THE RADIANCE OF MEETINGS, ACHIEVING A BRILLIANT LIFE</view>
       </view>
 
@@ -16,12 +16,12 @@
 
       <view v-if="showSettings" class="modal-mask" @click="closeSettings">
         <view class="modal-card" @click.stop>
-          <u-steps class="modal-steps" :current="step - 1" active-color="#3290f2" inactive-color="#cbd5e1">
-            <u-steps-item title="IP地址"></u-steps-item>
-            <u-steps-item title="会议室"></u-steps-item>
-          </u-steps>
+          <up-steps class="modal-steps" :current="currentStep" active-color="#3290f2" inactive-color="#cbd5e1">
+            <up-steps-item title="IP地址"></up-steps-item>
+            <up-steps-item title="会议室"></up-steps-item>
+          </up-steps>
 
-          <view v-if="step === 1" class="form">
+          <view v-if="step === 0" class="form">
             <view class="form-row">
               <view class="form-label">IP地址</view>
               <input class="form-input" v-model="ip" placeholder="请输入IP地址"/>
@@ -31,21 +31,23 @@
           <view v-else class="form">
             <view class="form-row">
               <view class="form-label">会议室</view>
-              <view class="room-select" @click="pickerShow = true">
-                <text class="room-select-text">{{ meetingLabel }}</text>
-                <text class="room-select-arrow">∨</text>
-              </view>
+              <picker class="room-picker" mode="selector" :range="cateList" range-key="label" :value="cateIndex"
+                      @change="onCateChange">
+                <view class="room-select">
+                  <text class="room-select-text">{{ cateLabel }}</text>
+                  <text class="room-select-arrow">∨</text>
+                </view>
+              </picker>
             </view>
           </view>
 
           <view class="modal-actions">
-            <button v-if="step === 2" class="btn ghost" @click="prevStep">上一步</button>
-            <button v-if="step === 1" class="btn" @click="nextStep">下一步</button>
-            <button v-if="step === 2" class="btn" @click="saveSettings">保存</button>
+            <button v-if="step === 1" class="btn ghost" @click="prevStep">上一步</button>
+            <button v-if="step === 0" class="btn" @click="nextStep">下一步</button>
+            <button v-if="step === 1" class="btn" @click="saveSettings">保存</button>
           </view>
         </view>
       </view>
-      <u-picker :show="pickerShow" :columns="pickerColumns" @confirm="onPickerConfirm" @cancel="pickerShow = false"/>
     </view>
   </view>
 </template>
@@ -54,24 +56,23 @@
 import {ref, computed} from "vue"
 
 const showSettings = ref(false)
-const step = ref(1)
+const step = ref(0)
 const ip = ref("127.0.0.1")
-const meetingOptions = [
+const cateList = [
   {value: "无", label: "无"},
-  {value: "党委会议", label: "党委会议"}
+  {value: "常委会议", label: "常委会议"}
 ]
-const meetingValue = ref(meetingOptions[0].value)
-const pickerShow = ref(false)
-const pickerColumns = ref([meetingOptions.map((item) => item.label)])
+const cateIndex = ref(0)
+const cateId = ref(cateList[0].value)
 
-const meetingLabel = computed(() => {
-  const found = meetingOptions.find((item) => item.value === meetingValue.value)
-  return found ? found.label : "请选择会议室"
+const currentStep = computed(() => step.value)
+const cateLabel = computed(() => {
+  return cateList[cateIndex.value]?.label || "请选择会议室"
 })
 
 const openSettings = () => {
   showSettings.value = true
-  step.value = 1
+  step.value = 0
 }
 
 const closeSettings = () => {
@@ -79,25 +80,22 @@ const closeSettings = () => {
 }
 
 const nextStep = () => {
-  step.value = 2
-}
-
-const prevStep = () => {
   step.value = 1
 }
 
-const onPickerConfirm = (e) => {
-  const value = Array.isArray(e.value) ? e.value[0] : e.value
-  const found = meetingOptions.find((item) => item.label === value || item.value === value)
-  if (found) {
-    meetingValue.value = found.value
-  }
-  pickerShow.value = false
+const prevStep = () => {
+  step.value = 0
+}
+
+const onCateChange = (e) => {
+  const idx = Number(e.detail.value || 0)
+  cateIndex.value = idx
+  cateId.value = cateList[idx]?.value || ""
 }
 
 const saveSettings = () => {
   showSettings.value = false
-  if (meetingValue.value === meetingOptions[0].value) {
+  if (cateId.value === cateList[0].value) {
     uni.navigateTo({url: "/pages/login-admin/index"})
   } else {
     uni.navigateTo({url: "/pages/login-meeting/index"})
@@ -263,6 +261,8 @@ page {
 
 .room-select {
   flex: 1;
+  width: 100%;
+  max-width: 100%;
   border-radius: 8rpx;
   box-shadow: 0 0 0 1rpx #3290f2 inset;
   padding: 10rpx 12rpx;
@@ -270,6 +270,11 @@ page {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.room-picker {
+  flex: 1;
+  width: 100%;
 }
 
 .room-select-text {

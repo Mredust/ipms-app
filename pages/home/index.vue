@@ -15,12 +15,12 @@
             </view>
             <view class="info-group">
               <view class="info-row">
-                <u-icon name="mic" size="15" class="info-icon"/>
+                <up-icon name="mic" color="#fffff" size="15" class="info-icon"/>
                 <text class="info-label">会议主持：</text>
                 <text class="info-value">参会人员1</text>
               </view>
               <view class="info-row">
-                <u-icon name="clock" size="15" class="info-icon"/>
+                <up-icon name="clock" color="#fffff" size="15" class="info-icon"/>
                 <text class="info-label">会议时间：</text>
                 <text class="info-value">09:30 至 15:30</text>
               </view>
@@ -31,33 +31,33 @@
 
         <view class="right-grid">
           <view class="panel-item" @click="go('/pages/agenda/index')">
-            <u-icon name="calendar" size="100" class="tile-icon"/>
+            <up-icon name="calendar" color="#fffff" size="100" class="tile-icon"/>
             <view class="tile-title">会议议程</view>
           </view>
           <view class="panel-item" @click="go('/pages/materials/index')">
-            <u-icon name="folder" size="100" class="tile-icon"/>
+            <up-icon name="folder" color="#fffff" size="100" class="tile-icon"/>
             <view class="tile-title">会议资料</view>
           </view>
           <view class="panel-item sub-grid">
             <view class="sub-item" @click="go('/pages/attendees/index')">
-              <u-icon name="camera" size="50" class="sub-icon"/>
+              <up-icon name="camera" color="#fffff" size="50" class="sub-icon"/>
               <view class="sub-title">与会情况</view>
             </view>
             <view class="sub-item" @click="go('/pages/vote/list')">
-              <u-icon name="list" size="50" class="sub-icon"/>
+              <up-icon name="list" color="#fffff" size="50" class="sub-icon"/>
               <view class="sub-title">投票否决</view>
             </view>
             <view class="sub-item" @click="go('/pages/materials/index')">
-              <u-icon name="upload" size="50" class="sub-icon"/>
+              <up-icon name="file-text" color="#fffff" size="50" class="sub-icon"/>
               <view class="sub-title">上传批注</view>
             </view>
             <view class="sub-item" @click="go('/pages/space/index')">
-              <u-icon name="grid" size="50" class="sub-icon"/>
+              <up-icon name="grid" color="#fffff" size="50" class="sub-icon"/>
               <view class="sub-title">会议空间</view>
             </view>
           </view>
           <view class="panel-item" @click="go('/pages/management/index')">
-            <u-icon name="account" size="100" class="tile-icon"/>
+            <up-icon name="account" color="#fffff" size="100" class="tile-icon"/>
             <view class="tile-title">会议管理</view>
           </view>
         </view>
@@ -67,12 +67,12 @@
     <view class="menu-float" :class="{ open: menuOpen }">
       <view class="menu-panel">
         <view class="menu-item" v-for="item in menuActions" :key="item.key" @click="onMenuAction(item)">
-          <u-icon :name="item.icon" size="36" class="menu-icon"/>
+          <up-icon :name="item.icon" color="#fffff" size="32" class="menup-icon"/>
           <text class="menu-label">{{ item.label }}</text>
         </view>
       </view>
       <view class="menu-handle" @click="toggleMenu">
-        <u-icon name="menu" size="25" />
+        <up-icon name="grid" color="#fffff" size="25"/>
       </view>
     </view>
   </view>
@@ -84,7 +84,7 @@ import {ref} from "vue"
 const menuOpen = ref(false)
 const menuActions = [
   {key: "message", label: "消息", icon: "chat"},
-  {key: "service", label: "服务", icon: "server"},
+  {key: "service", label: "服务", icon: "coupon"},
   {key: "share", label: "同屏", icon: "share"},
   {key: "project", label: "投影", icon: "camera"},
   {key: "vote", label: "投票", icon: "list"}
@@ -306,7 +306,7 @@ const onMenuAction = (item) => {
 }
 
 .tile-icon {
-  color: #ffffff;
+  color: white;
   opacity: 0.95;
 }
 
@@ -393,7 +393,7 @@ const onMenuAction = (item) => {
   gap: 6rpx;
 }
 
-.menu-icon {
+.menup-icon {
   color: #ffffff;
 }
 
@@ -414,7 +414,7 @@ const onMenuAction = (item) => {
   border: 1rpx solid rgba(255, 255, 255, 0.2);
 }
 
-.menu-handle .u-icon {
+.menu-handle .up-icon {
   color: #ffffff;
 }
 </style>

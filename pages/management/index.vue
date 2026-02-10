@@ -10,7 +10,7 @@
 					:class="{ active: activeKey === item.key }"
 					@click="activeKey = item.key"
 				>
-					<u-icon :name="item.icon" size="28" class="side-icon" />
+					<u-icon :name="item.icon" color="#10b8e9" size="28" class="side-icon" />
 					<text>{{ item.label }}</text>
 				</view>
 			</view>
@@ -157,12 +157,12 @@
 
 	const menus = [
 		{ key: "topics", label: "议题管理", icon: "list" },
-		{ key: "screen", label: "同屏管理", icon: "screen" },
+		{ key: "screen", label: "同屏管理", icon: "bookmark" },
 		{ key: "notice", label: "通知管理", icon: "bell" },
 		{ key: "vote", label: "投票管理", icon: "order" },
-		{ key: "service", label: "服务管理", icon: "server" },
+		{ key: "service", label: "服务管理", icon: "coupon" },
 		{ key: "control", label: "集中控制", icon: "setting" },
-		{ key: "signal", label: "外部信号", icon: "link" }
+		{ key: "signal", label: "外部信号", icon: "bag" }
 	]
 
 	const activeKey = ref("screen")

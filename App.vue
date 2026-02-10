@@ -7,14 +7,6 @@
 			plus.screen.lockOrientation("landscape-primary")
 		}
 	})
-
-	onShow(() => {
-		console.log("App Show")
-	})
-
-	onHide(() => {
-		console.log("App Hide")
-	})
 </script>
 
 <style lang="scss">
