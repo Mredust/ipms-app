@@ -17,10 +17,10 @@
 
 			<view v-if="showSettings" class="modal-mask" @click="closeSettings">
 				<view class="modal-card" @click.stop>
-					<view class="modal-step">
-						<view class="step-item" :class="{ active: step === 1 }">1</view>
-						<view class="step-item" :class="{ active: step === 2 }">2</view>
-					</view>
+					<el-steps class="modal-steps" :active="step - 1" finish-status="success" align-center>
+						<el-step title="IP地址" />
+						<el-step title="会议室" />
+					</el-steps>
 
 					<view v-if="step === 1" class="form">
 						<view class="form-row">
@@ -32,15 +32,15 @@
 					<view v-else class="form">
 						<view class="form-row">
 							<view class="form-label">会议室</view>
-							<view class="select" @click="toggleRoom">
-								<text>{{ meetingOptions[meetingIndex] }}</text>
-								<text class="select-arrow">v</text>
-							</view>
-						</view>
-						<view v-if="roomOpen" class="select-menu">
-							<view class="select-item" v-for="(item, idx) in meetingOptions" :key="item" @click="chooseRoom(idx)">
-								{{ item }}
-							</view>
+							<el-select
+								v-model="meetingValue"
+								class="room-select"
+								placeholder="请选择会议室"
+								:teleported="false"
+								popper-class="room-select-popper"
+							>
+								<el-option v-for="item in meetingOptions" :key="item.value" :label="item.label" :value="item.value" />
+							</el-select>
 						</view>
 					</view>
 
@@ -61,19 +61,19 @@
 	const showSettings = ref(false)
 	const step = ref(1)
 	const ip = ref("127.0.0.1")
-	const meetingOptions = ["无", "党委会议"]
-	const meetingIndex = ref(0)
-	const roomOpen = ref(false)
+	const meetingOptions = [
+		{ value: "无", label: "无" },
+		{ value: "党委会议", label: "党委会议" }
+	]
+	const meetingValue = ref(meetingOptions[0].value)
 
 	const openSettings = () => {
 		showSettings.value = true
 		step.value = 1
-		roomOpen.value = false
 	}
 
 	const closeSettings = () => {
 		showSettings.value = false
-		roomOpen.value = false
 	}
 
 	const nextStep = () => {
@@ -84,18 +84,9 @@
 		step.value = 1
 	}
 
-	const toggleRoom = () => {
-		roomOpen.value = !roomOpen.value
-	}
-
-	const chooseRoom = (idx) => {
-		meetingIndex.value = idx
-		roomOpen.value = false
-	}
-
 	const saveSettings = () => {
 		showSettings.value = false
-		if (meetingIndex.value === 0) {
+		if (meetingValue.value === meetingOptions[0].value) {
 			uni.navigateTo({ url: "/pages/login-admin/index" })
 		} else {
 			uni.navigateTo({ url: "/pages/login-meeting/index" })
@@ -149,7 +140,7 @@
 	}
 
 	.title-cn {
-		font-size: 84rpx;
+		font-size: 120rpx;
 		letter-spacing: 12rpx;
 		font-weight: 600;
 		text-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.35);
@@ -195,6 +186,7 @@
 	}
 
 	.settings {
+    font-size: 40rpx;
 		padding: 0;
 		border: none;
 		background: transparent;
@@ -224,28 +216,18 @@
 		box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.25);
 	}
 
-	.modal-step {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 20rpx;
+	.modal-steps {
 		margin-top: 10rpx;
 	}
 
-	.step-item {
-		width: 44rpx;
-		height: 44rpx;
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 22rpx;
-		background: #cccccc;
-		color: #ffffff;
+	.modal-steps .el-step__head.is-process,
+	.modal-steps .el-step__head.is-finish {
+		border-color: #3290f2;
+		color: #3290f2;
 	}
 
-	.step-item.active {
-		background: #3290f2;
+	.modal-steps .el-step__title {
+		font-size: 22rpx;
 	}
 
 	.form {
@@ -277,40 +259,24 @@
 		flex: 1;
 	}
 
-	.select {
+	.room-select {
 		flex: 1;
-		border: 1rpx solid #3290f2;
+	}
+
+	.room-select .el-select__wrapper {
 		border-radius: 8rpx;
-		padding: 14rpx 16rpx;
+		box-shadow: 0 0 0 1rpx #3290f2 inset;
+		padding: 10rpx 12rpx;
+		min-height: 56rpx;
+	}
+
+	.room-select .el-select__selected-item {
+		color: #3290f2;
 		font-size: 26rpx;
-		color: #3290f2;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
 	}
 
-	.select-arrow {
-		font-size: 20rpx;
-		color: #3290f2;
-	}
-
-	.select-menu {
-		margin-top: 12rpx;
-		border: 1rpx solid rgba(50, 144, 242, 0.3);
-		border-radius: 8rpx;
-		overflow: hidden;
-	}
-
-	.select-item {
-		padding: 14rpx 16rpx;
-		font-size: 24rpx;
-		color: #2b2b2b;
-		background: #ffffff;
-		border-bottom: 1rpx solid rgba(50, 144, 242, 0.1);
-	}
-
-	.select-item:last-child {
-		border-bottom: none;
+	.room-select-popper .el-select-dropdown__item.is-selected {
+		font-weight: 400;
 	}
 
 	.modal-actions {
@@ -321,11 +287,11 @@
 	}
 
 	.btn {
-		background: #3290f2;
-		color: #fff;
+		background: #fff;
+		color: #3290f2;
 		border: 1rpx solid #3290f2;
-		border-radius: 999rpx;
-		padding: 16rpx 46rpx;
+		border-radius: 10rpx;
+		padding: 10rpx 70rpx;
 		font-size: 24rpx;
 		letter-spacing: 2rpx;
 	}
